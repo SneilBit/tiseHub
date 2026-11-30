@@ -1,0 +1,14 @@
+# KiCad lock / cache / local-only files
+*.lck
+~*.lck
+fp-info-cache
+*.kicad_prl
+*-backups/
+_autosave-*
+*.bak
+# one-off backup copies (git history replaces them)
+backup_before_layout_*/
+# python caches
+__pycache__/
+# KiCad 10 local history (its own internal repository)
+.history/

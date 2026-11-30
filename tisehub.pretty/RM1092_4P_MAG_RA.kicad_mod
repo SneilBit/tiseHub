@@ -1,0 +1,290 @@
+(footprint "RM1092_4P_MAG_RA"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Xinteng RM-1092 4-pin magnetic pogo connector, male, right angle, THT, 2.2mm pitch. Mating face at Y=-4.7mm (board edge), pogo tips to Y=-5.5mm")
+	(tags "magnetic pogo connector 4pin")
+	(property "Reference" "REF**"
+		(at 0 2.2 0)
+		(layer "F.SilkS")
+		(uuid "861efc54-39df-587b-ac58-1206717df904")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "RM1092_4P_MAG_RA"
+		(at 0 -6.6 0)
+		(layer "F.Fab")
+		(uuid "de4748e4-aef8-54ae-9759-b35a1b7b7778")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "10ac47ad-1322-4c17-a72b-dba5aa23a030")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b26a830c-533f-4f26-b783-13821f66d5e9")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -11.5 -4.7)
+		(end 11.5 -4.7)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "271de03a-c5fe-5f9a-9a08-ba6fa5845ca6")
+	)
+	(fp_line
+		(start -11.5 -2)
+		(end -11.5 -4.7)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "929d4653-04d5-52c0-bf5a-4e69cd049053")
+	)
+	(fp_line
+		(start -4.445 -1.143)
+		(end 4.445 -1.143)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "31e299ce-81d5-5de6-8c6d-1a8ee0ad9d72")
+	)
+	(fp_line
+		(start -4.445 1.143)
+		(end -4.445 -1.143)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "bb7f2142-02a8-5c84-a952-ad58eaf9c925")
+	)
+	(fp_line
+		(start 4.445 -1.143)
+		(end 4.445 1.143)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "d94ff14f-16dd-50a4-9818-1ddc91f03375")
+	)
+	(fp_line
+		(start 4.445 1.143)
+		(end -4.445 1.143)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "d8fc6f8e-1c3d-52ca-890c-1c2beb886c59")
+	)
+	(fp_line
+		(start 11.5 -4.7)
+		(end 11.5 -2)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "f1e0902e-00bf-52a6-bee8-4a37931c41ff")
+	)
+	(fp_line
+		(start 11.5 -2)
+		(end -11.5 -2)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "5cd5c750-2203-5525-a7a2-699bf4a200c0")
+	)
+	(fp_circle
+		(center -4.95 0)
+		(end -4.7 0)
+		(stroke
+			(width 0.25)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "574e4d72-3cb6-54c0-ae45-9c4c1c825b15")
+	)
+	(fp_line
+		(start -12.5 -4.7)
+		(end 12.5 -4.7)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "Dwgs.User")
+		(uuid "4ffbaf26-3f18-50cf-b9ac-91bbc13008eb")
+	)
+	(fp_line
+		(start -11.75 -5.75)
+		(end 11.75 -5.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "a8290e7f-1a1f-5b0b-8259-c393e4602772")
+	)
+	(fp_line
+		(start -11.75 1)
+		(end -11.75 -5.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "783701a0-07ed-5ec0-9563-bff1864b9ef1")
+	)
+	(fp_line
+		(start 11.75 -5.75)
+		(end 11.75 1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "766941af-d1a0-540f-b591-fa485444af32")
+	)
+	(fp_line
+		(start 11.75 1)
+		(end -11.75 1)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "c99a1488-869e-5849-9b29-6353a374655c")
+	)
+	(fp_line
+		(start -11.5 -4.7)
+		(end 11.5 -4.7)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "3b15c5b0-295c-51f3-9c88-79ffc6b3f122")
+	)
+	(fp_line
+		(start -11.5 -2)
+		(end -11.5 -4.7)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "bf281a3b-e271-5c31-816a-e5efc1181c3e")
+	)
+	(fp_line
+		(start 11.5 -4.7)
+		(end 11.5 -2)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "22d8528b-6d79-5413-8eb9-160f07a9e427")
+	)
+	(fp_line
+		(start 11.5 -2)
+		(end -11.5 -2)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "8da0800e-fea3-50d8-865d-dac8fdc807e9")
+	)
+	(fp_text user "BOARD EDGE"
+		(at 0 -5.2 0)
+		(layer "Dwgs.User")
+		(uuid "873c212f-484d-598f-897e-e09be055b9fc")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.1)
+			)
+		)
+	)
+	(pad "1" thru_hole rect
+		(at -3.3 0)
+		(size 1.524 1.524)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "cae004a7-2916-5d6d-a6a2-aa98d74d4df7")
+	)
+	(pad "2" thru_hole circle
+		(at -1.1 0)
+		(size 1.524 1.524)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "734d71be-4b68-5f71-9d46-086aed63bdcd")
+	)
+	(pad "3" thru_hole circle
+		(at 1.1 0)
+		(size 1.524 1.524)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "102e5972-4e2a-59be-8ffd-f9916690ecb3")
+	)
+	(pad "4" thru_hole circle
+		(at 3.3 0)
+		(size 1.524 1.524)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "bdcd3c3e-a2ac-536b-a6d0-ab4bc45985d2")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/3d/RM1092_4P_MAG_RA.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)
