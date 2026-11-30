@@ -138,6 +138,13 @@ trk('VBUS', [(105.4, 130.99), (105.4, 131.9)], w=0.8)
 trk('VBUS', [(104.6, 131.9), (106.2, 131.9)], w=0.8)
 for vx in (104.6, 105.4, 106.2):
     via('VBUS', vx, 131.9, 0.6, 0.3)
+# R3 (VBUS_DET divider, top) pad 1 -> In1 VBUS plane. No room for a via in the plane notch next to R3, so a thin
+# sense track runs north in the gap between the J1 shell keepout and the USB channel vias, then hops on F.Cu to a
+# via inside the plane. Scripted so the autorouter can't leave it unrouted (same geometry as the committed board).
+trk('VBUS', [(121.4, 133.225), (120.6153, 132.4403), (120.6153, 128.6774), (120.8875, 128.4052)], w=0.15)
+via('VBUS', 120.8875, 128.4052, 0.6, 0.3)
+trk('VBUS', [(120.8875, 128.4052), (120.8875, 128.3161), (119.4935, 126.9221)], w=0.15, layer=F)
+via('VBUS', 119.4935, 126.9221, 0.6, 0.3)
 
 # ---------------- crystal (no vias) and hub analog pins; west pins fan out north, crystal NW of the hub
 trk('/XTALIN', [(125.56, 127.3), (121.1, 127.3), (120.6, 126.8), (120.6, 120.6)], w=0.2)         # -> C16 pad 1

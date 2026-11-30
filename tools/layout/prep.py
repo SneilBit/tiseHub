@@ -45,7 +45,7 @@ def rect(a, c, d, e):
 # inside; finish.py re-creates the full-size planes.
 zone('GND', pcbnew.In2_Cu, rect(X0, Y0, X1, Y1))
 zone('+5V', pcbnew.In1_Cu, [(X0, Y0), (X1, Y0), (X1, 112.0), (106.0, 112.0), (106.0, 121.2), (X0, 121.2)], 2)
-zone('VBUS', pcbnew.In1_Cu, [(104.6, 126.7), (120.1, 126.7), (120.1, 132.8), (122.0, 132.8), (122.0, Y1), (104.6, Y1)], 3)
+zone('VBUS', pcbnew.In1_Cu, [(104.6, 126.5), (120.1, 126.5), (120.1, 132.8), (122.0, 132.8), (122.0, Y1), (104.6, Y1)], 3)
 zone('+3V3', pcbnew.In1_Cu, [(107.2, 113.2), (X1, 113.2), (X1, Y1), (122.8, Y1), (122.8, 132.0), (120.9, 132.0), (120.9, 125.9), (107.2, 125.9)], 1)
 
 # 0.45 mm no-track/no-via strip along the board edge (router has no copper-to-edge rule of its own)

@@ -50,8 +50,9 @@ zone('bgnd', 'GND', pcbnew.B_Cu, BOARD, 0, pcbnew.ZONE_CONNECTION_THT_THERMAL)
 zone('b5', '+5V', pcbnew.B_Cu, [(X0, 111.6), (106.0, 111.6), (106.0, 123.4), (105.6, 123.4), (105.6, Y1), (X0, Y1)], 2, SOLID)
 b.FindFootprintByReference('J1').SetLocalZoneConnection(SOLID)
 b.FindFootprintByReference('L1').SetLocalZoneConnection(SOLID)
-# J2 GND pin is boxed in by routing on B.Cu (one spoke only); give it a solid connection
-next(p for p in b.FindFootprintByReference('J2').Pads() if p.GetNumber() == '4').SetLocalZoneConnection(SOLID)
+# J2/J3 GND pins can be boxed in by routing (one thermal spoke only); give them a solid connection
+for ref in ('J2', 'J3'):
+    next(p for p in b.FindFootprintByReference(ref).Pads() if p.GetNumber() == '4').SetLocalZoneConnection(SOLID)
 filler = pcbnew.ZONE_FILLER(b)
 filler.Fill(b.Zones())
 

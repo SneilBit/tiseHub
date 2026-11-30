@@ -7,7 +7,7 @@ Last updated: 2026-12-01. Read this first when picking the project up again.
 The four downstream ports are 4-pin magnetic pogo connectors, RM1092 (J2–J5, MPN RM-1092-A04-11).
 The board is 59.89 × 34.27 mm, with its origin at (100,100).
 
-## Current state (commit 759e091 on `main`)
+## Current state (board as of commit 759e091 on `main`)
 - Schematic: ERC is clean (0 errors, 0 warnings).
 - PCB: 4 layers, fully routed.
   - DRC: 0 errors, 0 unconnected, 0 schematic-parity issues.
@@ -58,7 +58,7 @@ Other helpers:
 - `viapad.py`, `gen.py` and `build_pcb.py`: the original schematic/board generators.
 - `sexp.py`: an S-expression helper.
 
-**Reproducibility note:** the committed board came from an earlier run with the J1 VBUS vias at y 126.5, followed by `vbusvia.py`. A fresh `run_all.sh` (VBUS vias at 126.55 in `route_fixed.py`) makes Freerouting route differently and leaves 1 unconnected item: R3 pad 1 VBUS. Fix that by hand or by tweaking the route before using a fresh run. **The committed `tisehub.kicad_pcb` is the reference.**
+**Reproducibility note:** a fresh `run_all.sh` gives a DRC-clean board (0 unconnected, 0 parity, only the 2 accepted warnings; checked twice on 2026-12-01), but its routing is not identical to the committed one, because Freerouting's results vary. The R3 pad 1 VBUS link is now scripted in `route_fixed.py`. Check `work/drc.rpt` after every rebuild. **The committed `tisehub.kicad_pcb` is the reference** (the `fab/` outputs come from it).
 
 Use KiCad's bundled Python: `"/c/Program Files/KiCad/10.0/bin/python.exe" -I script.py ...`.
 - SWIG gotcha: keep removed board items referenced in a Python list, or they get freed.
@@ -80,5 +80,4 @@ K="/c/Program Files/KiCad/10.0/bin/kicad-cli.exe"
 - Pushed to GitHub on 2026-12-01; `main` tracks `origin/main`. Push as **SneilBit**: if a push gets a 403, Git Credential Manager has a different account cached.
 
 ## Open items / ideas
-- Optional: make a fresh `run_all.sh` reproduce the committed routing exactly (R3 VBUS link).
 - Notes for ordering: the 5.8 mm-tall caps sit on the bottom side. J1 overhangs the edge by 1.15 mm.
