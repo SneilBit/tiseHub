@@ -12,3 +12,6 @@ backup_before_layout_*/
 __pycache__/
 # KiCad 10 local history (its own internal repository)
 .history/
+# local tool binaries (Freerouting CLI, 52 MB) and the layout pipeline scratch dir
+tools/bin/
+tools/layout/work/
