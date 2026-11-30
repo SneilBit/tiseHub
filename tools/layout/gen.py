@@ -47,7 +47,7 @@ CUSTOM_LIB = r'''
  (symbol "RM-1092_4P" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes)
   (property "Reference" "J" (at 0 7.62 0) (effects (font (size 1.27 1.27))))
   (property "Value" "RM-1092-A04-11" (at 0 -7.62 0) (effects (font (size 1.27 1.27))))
-  (property "Footprint" "tisehub:RM1092_4P_MAG_RA" (at 0 -10.16 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Footprint" "tisehub:RM1092_4P_MAG_VERT" (at 0 -10.16 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (property "Datasheet" "https://www.xtpogopin.com/magnetic-connector/4-pin-magnetic-connector/magnetic-pin-connector.html" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (property "Description" "4-pin magnetic pogo connector, male, right-angle THT, 2.2mm pitch" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (symbol "RM-1092_4P_0_1"
@@ -286,7 +286,9 @@ part('Connector:USB_C_Receptacle_USB2.0_16P', 'J1', 'HRO TYPE-C-31-M-12', 45.72,
 R('R1', '5.1k', 91.44, 50.8, 'CC1', 'GND')
 R('R2', '5.1k', 101.6, 50.8, 'CC2', 'GND')
 part('Power_Protection:USBLC6-2SC6', 'U3', 'USBLC6-2SC6', 101.6, 86.36,
-     {'1': 'USB_DP', '6': 'USB_DP', '3': 'USB_DM', '4': 'USB_DM', '5': '+5V', '2': 'GND'},
+     # D- on channel 1 (pins 1/6), D+ on channel 2 (3/4): identical flow-through channels, swapped so the
+     # pair runs J1 -> U3 -> hub without a crossing (J1 sits on the bottom edge)
+     {'1': 'USB_DM', '6': 'USB_DM', '3': 'USB_DP', '4': 'USB_DP', '5': '+5V', '2': 'GND'},
      ref_at=(105.41, 78.74), val_at=(105.41, 96.52))
 C('C3', '1uF', 127.0, 50.8, 'VBUS', spec='16V X5R')
 part('Device:FerriteBead_Small', 'L1', '26R 6A', 142.24, 50.8, {'1': 'VBUS', '2': '+5V'},

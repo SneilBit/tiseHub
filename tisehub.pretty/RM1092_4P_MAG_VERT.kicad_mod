@@ -1,0 +1,232 @@
+(footprint "RM1092_4P_MAG_VERT"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Xinteng RM-1092 4-pin magnetic pogo connector, male, right-angle part with the bent legs cut off and mounted vertical: pogo face up, 3.5 mm above board, straight 0.6 mm pin stubs through 1.0 mm holes, 2.2 mm pitch")
+	(tags "magnetic pogo connector 4pin vertical")
+	(property "Reference" "REF**"
+		(at 0 3.4 0)
+		(layer "F.SilkS")
+		(uuid "1b527911-d981-4b20-b9c0-d73b7388901b")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "RM1092_4P_MAG_VERT"
+		(at 0 -3.4 0)
+		(layer "F.Fab")
+		(uuid "410727dc-02ef-49f3-a51d-af9057664361")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "838ae681-2de8-4528-93a1-de45495f0526")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b2cabb28-5bda-4a8b-82aa-9df7d2585263")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -11.5 -2.15)
+		(end 11.5 -2.15)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "6ce78761-7dc3-4008-ac34-448f4cdcbee4")
+	)
+	(fp_line
+		(start 11.5 -2.15)
+		(end 11.5 2.15)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "05737327-23a6-467e-81bc-26dd7779a8f2")
+	)
+	(fp_line
+		(start 11.5 2.15)
+		(end -11.5 2.15)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "cadf8c12-a762-400f-8e03-1b0569128c59")
+	)
+	(fp_line
+		(start -11.5 2.15)
+		(end -11.5 -2.15)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "8b038d0b-84bd-4f23-9a0e-f08af26f8d8d")
+	)
+	(fp_line
+		(start -11.5 -2.15)
+		(end 11.5 -2.15)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "4e4290c2-09ae-46b0-9704-dcb085568e41")
+	)
+	(fp_line
+		(start 11.5 -2.15)
+		(end 11.5 2.15)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "44c8abf8-97fd-4acc-ba48-6667f54c2fc4")
+	)
+	(fp_line
+		(start 11.5 2.15)
+		(end -11.5 2.15)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "1a003f43-7c2b-4d3b-a37c-ea0f2a172e08")
+	)
+	(fp_line
+		(start -11.5 2.15)
+		(end -11.5 -2.15)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "72357e28-3e38-4312-86a5-7e28299f762d")
+	)
+	(fp_line
+		(start -11.75 -2.4)
+		(end 11.75 -2.4)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "2187857d-e4d4-434c-b9db-f952680e0fa3")
+	)
+	(fp_line
+		(start 11.75 -2.4)
+		(end 11.75 2.4)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "4ca22173-9780-4fe0-b6a3-5cd67617c820")
+	)
+	(fp_line
+		(start 11.75 2.4)
+		(end -11.75 2.4)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "a81b5919-2591-48ed-b4ed-f9299bb9e958")
+	)
+	(fp_line
+		(start -11.75 2.4)
+		(end -11.75 -2.4)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "36e8b02b-1565-4852-82ce-b0127d8a1823")
+	)
+	(fp_circle
+		(center -3.3 -2.75)
+		(end -3.1 -2.75)
+		(stroke
+			(width 0.25)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "d26f423d-2fce-4b34-91b0-cc3db9380258")
+	)
+	(pad "1" thru_hole rect
+		(at -3.3 0)
+		(size 1.524 1.524)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "c2bf7db3-895b-4aa7-8985-e5da7311bdf8")
+	)
+	(pad "2" thru_hole circle
+		(at -1.1 0)
+		(size 1.524 1.524)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "93967386-db12-4f83-9d45-2ebe75e4a751")
+	)
+	(pad "3" thru_hole circle
+		(at 1.1 0)
+		(size 1.524 1.524)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "44a2f24f-a79a-4cc5-85de-6a55966e5795")
+	)
+	(pad "4" thru_hole circle
+		(at 3.3 0)
+		(size 1.524 1.524)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "eeed9e21-f1df-4332-86b9-8bdaa2ecc378")
+	)
+	(embedded_fonts no)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/3d/RM1092_4P_MAG_VERT_CUT.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

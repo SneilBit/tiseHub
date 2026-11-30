@@ -43,14 +43,13 @@ SOLID = pcbnew.ZONE_CONNECTION_FULL
 zone('in2', 'GND', pcbnew.In2_Cu, BOARD, 0, pcbnew.ZONE_CONNECTION_THT_THERMAL)
 zone('in1_33', '+3V3', pcbnew.In1_Cu, BOARD, 0, SOLID)
 zone('in1_5', '+5V', pcbnew.In1_Cu, [(X0, Y0), (X1, Y0), (X1, 112.4), (106.4, 112.4), (106.4, 121.6), (X0, 121.6)], 2, SOLID)
-zone('in1_vb', 'VBUS', pcbnew.In1_Cu, [(X0, 122.0), (109.0, 122.0), (109.0, Y1), (X0, Y1)], 3, SOLID)
-# outer layers: GND pours, plus VBUS (J1 -> L1) and +5V (L1 -> regulator column) power pours on B.Cu
+zone('in1_vb', 'VBUS', pcbnew.In1_Cu, [(104.2, 126.3), (120.5, 126.3), (120.5, 132.4), (122.4, 132.4), (122.4, Y1), (104.2, Y1)], 3, SOLID)
+# outer layers: GND pours, plus a +5V pour on B.Cu down the left column (L1 -> U3 ref, LDO, In1 +5V)
 zone('fgnd', 'GND', pcbnew.F_Cu, BOARD, 0, pcbnew.ZONE_CONNECTION_THT_THERMAL)
 zone('bgnd', 'GND', pcbnew.B_Cu, BOARD, 0, pcbnew.ZONE_CONNECTION_THT_THERMAL)
-zone('bvb', 'VBUS', pcbnew.B_Cu, [(X0, 120.9), (106.0, 120.9), (106.0, 121.95), (109.3, 121.95), (109.3, Y1), (X0, Y1),
-                                  (X0, 133.0), (106.35, 133.0), (106.35, 123.6), (X0, 123.6)], 2, SOLID)  # not under J1 shell
-zone('b5', '+5V', pcbnew.B_Cu, [(X0, 111.6), (106.0, 111.6), (106.0, 120.6), (X0, 120.6)], 2, SOLID)
+zone('b5', '+5V', pcbnew.B_Cu, [(X0, 111.6), (106.0, 111.6), (106.0, 123.4), (105.6, 123.4), (105.6, Y1), (X0, Y1)], 2, SOLID)
 b.FindFootprintByReference('J1').SetLocalZoneConnection(SOLID)
+b.FindFootprintByReference('L1').SetLocalZoneConnection(SOLID)
 # J2 GND pin is boxed in by routing on B.Cu (one spoke only); give it a solid connection
 next(p for p in b.FindFootprintByReference('J2').Pads() if p.GetNumber() == '4').SetLocalZoneConnection(SOLID)
 filler = pcbnew.ZONE_FILLER(b)
@@ -113,8 +112,7 @@ def stitch(netname, need, spacing, region, maxn, step=0.4):
 
 R = 0.3 + 0.25 + 0.05  # via pad radius + zone clearance + margin
 fF = deflated(Z['fgnd'], pcbnew.F_Cu, R)
-pv = stitch('VBUS', [deflated(Z['bvb'], pcbnew.B_Cu, 0.35), deflated(Z['in1_vb'], pcbnew.In1_Cu, 0.35), fF],
-            0.9, (100.6, 121.2, 109.0, 133.6), 10, 0.3)
+pv = []  # VBUS reaches In1 through the scripted J1 / L1 vias
 p5 = stitch('+5V', [deflated(Z['b5'], pcbnew.B_Cu, 0.35), deflated(Z['in1_5'], pcbnew.In1_Cu, 0.35), fF],
             0.9, (100.6, 111.8, 106.2, 120.4), 8, 0.3)
 filler.Fill(b.Zones())
