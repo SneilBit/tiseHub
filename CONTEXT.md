@@ -77,10 +77,8 @@ K="/c/Program Files/KiCad/10.0/bin/kicad-cli.exe"
 - Remote: `https://SneilBit@github.com/SneilBit/tiseHub.git`, branch `main`.
 - The repo-local git identity is already set (`git config user.name/user.email` in this repo).
   - Do not change the global git identity.
-- **Pending:** the push. Earlier pushes failed with a 403 because Git Credential Manager had a different GitHub account cached.
-  - Run `git push -u origin main` interactively and sign in as **SneilBit**.
+- Pushed to GitHub on 2026-12-01; `main` tracks `origin/main`. Push as **SneilBit**: if a push gets a 403, Git Credential Manager has a different account cached.
 
 ## Open items / ideas
-- Push to GitHub (see above).
 - Optional: make a fresh `run_all.sh` reproduce the committed routing exactly (R3 VBUS link).
 - Notes for ordering: the 5.8 mm-tall caps sit on the bottom side. J1 overhangs the edge by 1.15 mm.
