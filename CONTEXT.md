@@ -39,6 +39,12 @@ The board is 59.89 × 34.27 mm, with its origin at (100,100).
   - L1 (VBUS → +5V) drops into the plane through 3 vias at y 131.9.
 - **Crystal Y1:** at (118.3,123.4, rot 270), routed without vias. Its load caps are C16 and C17.
 
+## Latest session (2026-12-01)
+- Commit `a3b837e` scripts the R3 pad 1 VBUS link (VBUS_DET divider) in `route_fixed.py`, starts the router's VBUS plane at y 126.5 (`prep.py`) and gives the J3 GND pin a solid zone connection like J2 (`finish.py`).
+- A power cut interrupted that work; it was then finished and checked with two full `run_all.sh` runs.
+- The J3 solid connection is in the rebuild script only. The committed board is unchanged and so are the `fab/` outputs.
+- No task is pending.
+
 ## Layout pipeline (`tools/layout/`)
 `run_all.sh` rebuilds the board from scratch in `tools/layout/work/` (gitignored). It never touches the real `tisehub.kicad_pcb`. The steps are:
 
@@ -81,3 +87,4 @@ K="/c/Program Files/KiCad/10.0/bin/kicad-cli.exe"
 
 ## Open items / ideas
 - Notes for ordering: the 5.8 mm-tall caps sit on the bottom side. J1 overhangs the edge by 1.15 mm.
+- If KiCad says the project is already open after a crash or power cut, check that no KiCad is running, then delete the `~*.lck` files.
