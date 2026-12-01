@@ -8516,6 +8516,28 @@
 				)
 			)
 		)
+		(property "MPN" "RC0603FR-075K1L"
+			(at 91.44 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 91.44 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "1bfe8afb-fc4d-56cd-9bf5-9538838112b2")
 		)
@@ -8958,6 +8980,28 @@
 				)
 			)
 		)
+		(property "MPN" "GCM188R71H104KA57D"
+			(at 33.02 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 33.02 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "15028b4a-cf73-5ec4-b68a-a46efd4f9691")
 		)
@@ -9050,6 +9094,28 @@
 				)
 			)
 		)
+		(property "MPN" "GCM188R71H104KA57D"
+			(at 190.5 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 190.5 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "bfaf1c35-c2b4-506c-bc09-647611261489")
 		)
@@ -9132,6 +9198,28 @@
 			)
 		)
 		(property "Tolerance" "1%"
+			(at 101.6 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-075K1L"
+			(at 101.6 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
 			(at 101.6 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -9322,6 +9410,17 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Microchip"
+			(at 104.14 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "327b0606-4b7a-58e3-b6a6-dda1db45901c")
 		)
@@ -9494,6 +9593,28 @@
 				)
 			)
 		)
+		(property "MPN" "CL10C270JB8NNNC"
+			(at 33.02 205.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 33.02 205.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "8480758a-c1ed-5a8c-94be-c98cdf22fc12")
 		)
@@ -9586,6 +9707,28 @@
 				)
 			)
 		)
+		(property "MPN" "RC0603FR-07300RL"
+			(at 345.44 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 345.44 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "fe9e3d6e-0413-5486-98d0-30e687fac030")
 		)
@@ -9634,7 +9777,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:CP_Elec_6.3x5.8"
+		(property "Footprint" "Capacitor_Tantalum_SMD:CP_EIA-7343-20_Kemet-V"
 			(at 388.62 266.7 0)
 			(hide yes)
 			(show_name no)
@@ -9667,7 +9810,29 @@
 				)
 			)
 		)
-		(property "Spec" "10V polymer/low-ESR electrolytic"
+		(property "Spec" "10V polymer tantalum 25mOhm, 1.8mm"
+			(at 388.62 266.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "T520V157M010ATE025"
+			(at 388.62 266.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "KEMET"
 			(at 388.62 266.7 0)
 			(hide yes)
 			(show_name no)
@@ -9759,7 +9924,7 @@
 				)
 			)
 		)
-		(property "MPN" "BLM18KG260TN1D"
+		(property "MPN" "BLM18KG260TH1D"
 			(at 142.24 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -9771,6 +9936,17 @@
 			)
 		)
 		(property "Spec" "26R@100MHz, 6A, 7mOhm (carries all 4 ports)"
+			(at 142.24 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
 			(at 142.24 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -9863,6 +10039,28 @@
 			)
 		)
 		(property "Spec" "25V X7R (keeps ~1uF at 5V)"
+			(at 271.78 266.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GCM21BR71E105KA56L"
+			(at 271.78 266.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
 			(at 271.78 266.7 0)
 			(hide yes)
 			(show_name no)
@@ -10042,6 +10240,28 @@
 				)
 			)
 		)
+		(property "MPN" "CL10A225KA8NNNC"
+			(at 358.14 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 358.14 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "30a93a32-033c-5c5b-aa89-9bb8e1109def")
 		)
@@ -10079,7 +10299,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "HRO TYPE-C-31-M-12"
+		(property "Value" "GCT USB4105-GF-A"
 			(at 40.64 43.18 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10090,7 +10310,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12"
+		(property "Footprint" "Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal"
 			(at 45.72 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -10123,7 +10343,18 @@
 				)
 			)
 		)
-		(property "MPN" "TYPE-C-31-M-12"
+		(property "MPN" "USB4105-GF-A"
+			(at 45.72 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "GCT"
 			(at 45.72 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -10271,6 +10502,28 @@
 				)
 			)
 		)
+		(property "MPN" "CL21A475KAQNNNE"
+			(at 157.48 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 157.48 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "d6b0f616-671f-532b-9945-055cc64d41cc")
 		)
@@ -10353,6 +10606,28 @@
 			)
 		)
 		(property "Spec" "25V X7R (keeps ~1uF at 5V)"
+			(at 271.78 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GCM21BR71E105KA56L"
+			(at 271.78 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
 			(at 271.78 139.7 0)
 			(hide yes)
 			(show_name no)
@@ -10609,6 +10884,28 @@
 				)
 			)
 		)
+		(property "MPN" "RC0603FR-0710KL"
+			(at 332.74 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 332.74 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "b810e20d-0453-52bc-9006-46329f57c166")
 		)
@@ -10701,6 +10998,28 @@
 				)
 			)
 		)
+		(property "MPN" "GCM188R71H104KA57D"
+			(at 45.72 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 45.72 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "bf467fe0-07e4-5383-b3ff-29bcb0eff846")
 		)
@@ -10772,6 +11091,28 @@
 			)
 		)
 		(property "Description" "Very low capacitance ESD protection diode, 2 data-line, SOT-23-6"
+			(at 101.6 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "USBLC6-2SC6"
+			(at 101.6 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "STMicroelectronics"
 			(at 101.6 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -10886,6 +11227,28 @@
 				)
 			)
 		)
+		(property "MPN" "GCM188R71H104KA57D"
+			(at 203.2 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 203.2 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "efa6274b-015a-5924-991a-5ef58106c46b")
 		)
@@ -10968,6 +11331,17 @@
 			)
 		)
 		(property "MPN" "MIC2099-1YMT-TR"
+			(at 304.8 327.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Microchip"
 			(at 304.8 327.66 0)
 			(hide yes)
 			(show_name no)
@@ -11306,6 +11680,28 @@
 			)
 		)
 		(property "Spec" "16V X5R"
+			(at 358.14 266.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL10A225KA8NNNC"
+			(at 358.14 266.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 358.14 266.7 0)
 			(hide yes)
 			(show_name no)
@@ -11793,6 +12189,28 @@
 				)
 			)
 		)
+		(property "MPN" "RC0603FR-0710KL"
+			(at 332.74 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 332.74 198.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "6077eb03-d656-5a3e-b084-310634ffc3a5")
 		)
@@ -12127,6 +12545,28 @@
 			)
 		)
 		(property "Spec" "16V X5R"
+			(at 358.14 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL10A225KA8NNNC"
+			(at 358.14 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 358.14 330.2 0)
 			(hide yes)
 			(show_name no)
@@ -12614,6 +13054,17 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Microchip"
+			(at 304.8 200.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "6"
 			(uuid "18aac921-ebab-5f89-87f8-b41737057f46")
 		)
@@ -12710,7 +13161,7 @@
 				)
 			)
 		)
-		(property "MPN" "ABM8-24.000MHZ-R60-D-1-W-T"
+		(property "MPN" "ABM8-24.000MHZ-R60-D1W-T"
 			(at 45.72 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -12722,6 +13173,17 @@
 			)
 		)
 		(property "Spec" "24MHz fundamental, CL=18pF"
+			(at 45.72 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Abracon"
 			(at 45.72 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -13369,6 +13831,28 @@
 				)
 			)
 		)
+		(property "MPN" "RC0603FR-07100KL"
+			(at 45.72 233.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 45.72 233.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "82fa46e5-cc9f-5630-9b10-b7ca32fe71bf")
 		)
@@ -13462,6 +13946,17 @@
 			)
 		)
 		(property "Spec" "120R@100MHz, 3A, 25mOhm"
+			(at 373.38 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
 			(at 373.38 330.2 0)
 			(hide yes)
 			(show_name no)
@@ -13861,6 +14356,28 @@
 				)
 			)
 		)
+		(property "MPN" "USBLC6-2SC6"
+			(at 421.64 266.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "STMicroelectronics"
+			(at 421.64 266.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "8b6e53fb-b3ff-5825-94c7-57a9af77f4b3")
 		)
@@ -13955,6 +14472,28 @@
 			)
 		)
 		(property "Spec" "16V X7R"
+			(at 177.8 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GCM188R71H104KA57D"
+			(at 177.8 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
 			(at 177.8 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -14123,6 +14662,28 @@
 				)
 			)
 		)
+		(property "MPN" "USBLC6-2SC6"
+			(at 421.64 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "STMicroelectronics"
+			(at 421.64 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "8ce58873-f1fd-59d5-a93c-800446df872f")
 		)
@@ -14217,6 +14778,28 @@
 			)
 		)
 		(property "Tolerance" "1%"
+			(at 71.12 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-07100KL"
+			(at 71.12 148.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
 			(at 71.12 148.59 0)
 			(hide yes)
 			(show_name no)
@@ -14473,6 +15056,28 @@
 				)
 			)
 		)
+		(property "MPN" "RC0603FR-0710KL"
+			(at 332.74 261.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 332.74 261.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "75433caa-47e7-5151-ad83-a761ae2ea095")
 		)
@@ -14555,6 +15160,28 @@
 			)
 		)
 		(property "Spec" "25V X7R (keeps ~1uF at 5V)"
+			(at 271.78 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GCM21BR71E105KA56L"
+			(at 271.78 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
 			(at 271.78 330.2 0)
 			(hide yes)
 			(show_name no)
@@ -14734,6 +15361,28 @@
 				)
 			)
 		)
+		(property "MPN" "GCM188R71H104KA57D"
+			(at 86.36 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 86.36 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "84eb1fd7-6584-5768-a6f0-9775d9ee38d7")
 		)
@@ -14816,6 +15465,17 @@
 			)
 		)
 		(property "MPN" "AP2112K-3.3TRG1"
+			(at 223.52 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Diodes Incorporated"
 			(at 223.52 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -14927,6 +15587,28 @@
 				)
 			)
 		)
+		(property "MPN" "CL10C270JB8NNNC"
+			(at 58.42 205.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 58.42 205.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "0ad637d5-fd18-5862-8060-637a12d9870e")
 		)
@@ -15019,6 +15701,28 @@
 				)
 			)
 		)
+		(property "MPN" "CL10A225KA8NNNC"
+			(at 358.14 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 358.14 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "7906b781-65ec-5069-94b1-332487657b44")
 		)
@@ -15101,6 +15805,28 @@
 			)
 		)
 		(property "Tolerance" "1%"
+			(at 33.02 233.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-07100KL"
+			(at 33.02 233.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
 			(at 33.02 233.68 0)
 			(hide yes)
 			(show_name no)
@@ -15236,7 +15962,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:CP_Elec_6.3x5.8"
+		(property "Footprint" "Capacitor_Tantalum_SMD:CP_EIA-7343-20_Kemet-V"
 			(at 388.62 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -15269,7 +15995,29 @@
 				)
 			)
 		)
-		(property "Spec" "10V polymer/low-ESR electrolytic"
+		(property "Spec" "10V polymer tantalum 25mOhm, 1.8mm"
+			(at 388.62 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "T520V157M010ATE025"
+			(at 388.62 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "KEMET"
 			(at 388.62 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -15680,6 +16428,28 @@
 				)
 			)
 		)
+		(property "MPN" "RC0603FR-07100KL"
+			(at 58.42 233.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 58.42 233.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "c70e03ef-5cb7-5841-a60a-652fd53a9b4f")
 		)
@@ -15916,6 +16686,28 @@
 			)
 		)
 		(property "Spec" "16V X7R"
+			(at 170.18 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GCM188R71H104KA57D"
+			(at 170.18 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
 			(at 170.18 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -16172,6 +16964,28 @@
 				)
 			)
 		)
+		(property "MPN" "GCM21BR71E105KA56L"
+			(at 271.78 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 271.78 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "516405e7-cb64-59f4-8f2b-4d84bc8451f2")
 		)
@@ -16341,6 +17155,28 @@
 				)
 			)
 		)
+		(property "MPN" "RC0603FR-0710KL"
+			(at 332.74 325.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 332.74 325.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "564a7dab-796c-5d7f-9914-b7b577d29fb6")
 		)
@@ -16499,6 +17335,28 @@
 				)
 			)
 		)
+		(property "MPN" "USBLC6-2SC6"
+			(at 421.64 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "STMicroelectronics"
+			(at 421.64 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "b631bb6f-5324-50bd-90e9-f0b8b5791e6d")
 		)
@@ -16593,6 +17451,17 @@
 			)
 		)
 		(property "MPN" "MIC2099-1YMT-TR"
+			(at 304.8 264.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Microchip"
 			(at 304.8 264.16 0)
 			(hide yes)
 			(show_name no)
@@ -16710,6 +17579,28 @@
 				)
 			)
 		)
+		(property "MPN" "GCJ188R71E105KA01D"
+			(at 127 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 127 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "9bdd439d-c07e-577f-aa40-0692970ccc08")
 		)
@@ -16792,6 +17683,28 @@
 			)
 		)
 		(property "Tolerance" "1%"
+			(at 345.44 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-07300RL"
+			(at 345.44 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
 			(at 345.44 139.7 0)
 			(hide yes)
 			(show_name no)
@@ -16927,7 +17840,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:CP_Elec_6.3x5.8"
+		(property "Footprint" "Capacitor_Tantalum_SMD:CP_EIA-7343-20_Kemet-V"
 			(at 388.62 139.7 0)
 			(hide yes)
 			(show_name no)
@@ -16960,7 +17873,29 @@
 				)
 			)
 		)
-		(property "Spec" "10V polymer/low-ESR electrolytic"
+		(property "Spec" "10V polymer tantalum 25mOhm, 1.8mm"
+			(at 388.62 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "T520V157M010ATE025"
+			(at 388.62 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "KEMET"
 			(at 388.62 139.7 0)
 			(hide yes)
 			(show_name no)
@@ -17130,6 +18065,28 @@
 			)
 		)
 		(property "Spec" "16V X7R"
+			(at 228.6 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GCM188R71H104KA57D"
+			(at 228.6 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
 			(at 228.6 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -17463,6 +18420,28 @@
 				)
 			)
 		)
+		(property "MPN" "CL21A106KAYNNNE"
+			(at 246.38 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 246.38 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "02afc781-760a-56f3-ad50-48b5fca009ee")
 		)
@@ -17545,6 +18524,28 @@
 			)
 		)
 		(property "Spec" "16V X7R"
+			(at 241.3 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "GCM188R71H104KA57D"
+			(at 241.3 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
 			(at 241.3 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -18109,6 +19110,28 @@
 				)
 			)
 		)
+		(property "MPN" "GCM188R71H104KA57D"
+			(at 215.9 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 215.9 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "51486867-a1ba-5fb4-b60b-dadfef997636")
 		)
@@ -18191,6 +19214,28 @@
 			)
 		)
 		(property "Tolerance" "1%"
+			(at 345.44 266.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-07300RL"
+			(at 345.44 266.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
 			(at 345.44 266.7 0)
 			(hide yes)
 			(show_name no)
@@ -18480,7 +19525,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:CP_Elec_6.3x5.8"
+		(property "Footprint" "Capacitor_Tantalum_SMD:CP_EIA-7343-20_Kemet-V"
 			(at 388.62 330.2 0)
 			(hide yes)
 			(show_name no)
@@ -18513,7 +19558,29 @@
 				)
 			)
 		)
-		(property "Spec" "10V polymer/low-ESR electrolytic"
+		(property "Spec" "10V polymer tantalum 25mOhm, 1.8mm"
+			(at 388.62 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "T520V157M010ATE025"
+			(at 388.62 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "KEMET"
 			(at 388.62 330.2 0)
 			(hide yes)
 			(show_name no)
@@ -19166,6 +20233,17 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Murata"
+			(at 373.38 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "51735ead-ede0-5df8-9408-0313dc1252d7")
 		)
@@ -19664,6 +20742,28 @@
 				)
 			)
 		)
+		(property "MPN" "RC0603FR-07100KL"
+			(at 71.12 135.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 71.12 135.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a87fae8d-ab43-55ad-895f-560e489005e1")
 		)
@@ -19756,6 +20856,28 @@
 				)
 			)
 		)
+		(property "MPN" "RC0603FR-0712KL"
+			(at 58.42 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 58.42 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "5f19a05b-dec4-5441-ac08-1553bd45fc82")
 		)
@@ -19793,7 +20915,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "USB2514B-AEZG"
+		(property "Value" "USB2514B-I/M2"
 			(at 165.1 149.86 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19837,7 +20959,18 @@
 				)
 			)
 		)
-		(property "MPN" "USB2514BI-AEZG"
+		(property "MPN" "USB2514B-I/M2"
+			(at 149.86 182.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Microchip"
 			(at 149.86 182.88 0)
 			(hide yes)
 			(show_name no)
@@ -20353,6 +21486,28 @@
 				)
 			)
 		)
+		(property "MPN" "RC0603FR-07300RL"
+			(at 345.44 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 345.44 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "3bc9ddd9-2388-52dd-bb0e-834ce1750e5e")
 		)
@@ -20446,6 +21601,17 @@
 			)
 		)
 		(property "Spec" "120R@100MHz, 3A, 25mOhm"
+			(at 373.38 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Murata"
 			(at 373.38 203.2 0)
 			(hide yes)
 			(show_name no)
@@ -21021,6 +22187,17 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Murata"
+			(at 373.38 266.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "39bf3f1e-eb57-53c4-9397-a3e51327e735")
 		)
@@ -21169,6 +22346,28 @@
 			)
 		)
 		(property "Description" "Very low capacitance ESD protection diode, 2 data-line, SOT-23-6"
+			(at 421.64 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "USBLC6-2SC6"
+			(at 421.64 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "STMicroelectronics"
 			(at 421.64 139.7 0)
 			(hide yes)
 			(show_name no)
@@ -21822,6 +23021,17 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Microchip"
+			(at 304.8 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "6"
 			(uuid "87784a06-dec0-5276-85cc-c2b2c61fcec7")
 		)
@@ -22073,6 +23283,28 @@
 			)
 		)
 		(property "Tolerance" "1%"
+			(at 71.12 233.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-07100KL"
+			(at 71.12 233.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
 			(at 71.12 233.68 0)
 			(hide yes)
 			(show_name no)

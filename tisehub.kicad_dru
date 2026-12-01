@@ -1,0 +1,6 @@
+(version 1)
+
+# GCT USB4105: the manufacturer's land pattern leaves 0.19 mm between the end pads (A1/B12, A12/B1) and the locating pegs.
+(rule "J1 USB4105 end pads to locating pegs"
+	(constraint hole_clearance (min 0.19mm))
+	(condition "A.memberOfFootprint('J1') && B.memberOfFootprint('J1')"))

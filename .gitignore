@@ -15,3 +15,6 @@ __pycache__/
 # local tool binaries (Freerouting CLI, 52 MB) and the layout pipeline scratch dir
 tools/bin/
 tools/layout/work/
+
+# generated case exports (python enclosure/case.py)
+enclosure/out/

@@ -7,6 +7,17 @@ Last updated: 2026-12-01. Read this first when picking the project up again.
 The four downstream ports are 4-pin magnetic pogo connectors, RM1092 (J2–J5, MPN RM-1092-A04-11).
 The board is 59.89 × 34.27 mm, with its origin at (100,100).
 
+## Revision: thinner board (2026-12-01, branch `rev2`)
+This section supersedes anything below that conflicts with it.
+- C27-C30: now KEMET T520V157M010ATE025 (150 uF 10 V polymer tantalum, 7343-20) on the **top** side. Anode (pad 1) is on /5VPFx.
+- J1: now GCT USB4105-GF-A (bottom side, same origin and rotation). `tisehub.kicad_dru` allows its 0.19 mm pad-to-peg gap.
+- Every part except J2-J5 has `MPN` and `Manufacturer` fields. U1 = USB2514B-I/M2, L1 = BLM18KG260TH1D.
+- Height by 3D export: about 8.5 mm (was 11.0). J1 now sets the bottom height. J2-J5 pins must be trimmed to 1.6 mm or less.
+- DRC: 0 violations, 0 unconnected, 0 parity. ERC: 0 errors, 4 lib_symbol_mismatch warnings (J2-J5).
+- `fab/` regenerated; only one drill file (`tisehub.drl`).
+- **`tools/layout/` is out of date** (still places the old J1 and electrolytics). Do not rebuild over the committed board with it.
+- Open options: J1 on top (about 6.6 mm) or all parts on top (about 5.1 mm); both need a re-layout.
+
 ## Current state (board as of commit 759e091 on `main`)
 - Schematic: ERC is clean (0 errors, 0 warnings).
 - PCB: 4 layers, fully routed.
@@ -88,3 +99,9 @@ K="/c/Program Files/KiCad/10.0/bin/kicad-cli.exe"
 ## Open items / ideas
 - Notes for ordering: the 5.8 mm-tall caps sit on the bottom side. J1 overhangs the edge by 1.15 mm.
 - If KiCad says the project is already open after a crash or power cut, check that no KiCad is running, then delete the `~*.lck` files.
+
+## Case (2026-12-01, branch `rev2`)
+- `python enclosure/case.py` regenerates `enclosure/out/` (assembled and exploded STEP, per-part STEP and STL) from the current board.
+- 63.5 x 37.9 x 9.0 mm snap-fit base and lid. Lid top is at 4.40 above the board bottom, level with the J2-J5 connector face (4.30); the contact boss stands proud.
+- Thin sections (0.6 mm lid over C27-C30, 0.75 mm lip): intended for MJF/SLS or SLA, not coarse FDM.
+- Not yet verified: a printed fit, and the mating plug against the lid.
