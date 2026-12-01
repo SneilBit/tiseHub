@@ -1,5 +1,5 @@
 """finish.py <board.kicad_pcb> <in.ses> <out.kicad_pcb>
-Import the autorouted session, build all copper zones, add power/GND stitching vias, refill, report."""
+Import the autorouted session, build all copper zones, add power/GND stitching vias, silkscreen, refill."""
 import math
 import sys
 import pcbnew
@@ -9,6 +9,13 @@ b = pcbnew.LoadBoard(PCB)
 mm, T = pcbnew.FromMM, pcbnew.ToMM
 print('ses', pcbnew.ImportSpecctraSES(b, SES))
 E = 0.3
+# the router necks a few segments below the 0.15 mm board minimum at fine-pitch pads: restore the minimum
+n = 0
+for t in b.GetTracks():
+    if t.GetClass() == 'PCB_TRACK' and t.GetWidth() < mm(0.15):
+        t.SetWidth(mm(0.15))
+        n += 1
+print('necked segments widened', n)
 X0, Y0, X1, Y1 = 100 + E, 100 + E, 159.89 - E, 134.27 - E
 KEEP = []  # removed items must stay referenced, or SWIG frees them under the board
 for z in list(b.Zones()):
@@ -39,19 +46,26 @@ def zone(key, n, layer, pts, prio, conn=pcbnew.ZONE_CONNECTION_THERMAL):
 
 BOARD = [(X0, Y0), (X1, Y0), (X1, Y1), (X0, Y1)]
 SOLID = pcbnew.ZONE_CONNECTION_FULL
-# inner layers: In2 solid GND, In1 split +3V3 / +5V / VBUS
+# inner layers: In2 unbroken GND (reference for the bottom-side USB pairs), In1 split +3V3 / +5V / VBUS
 zone('in2', 'GND', pcbnew.In2_Cu, BOARD, 0, pcbnew.ZONE_CONNECTION_THT_THERMAL)
 zone('in1_33', '+3V3', pcbnew.In1_Cu, BOARD, 0, SOLID)
-zone('in1_5', '+5V', pcbnew.In1_Cu, [(X0, Y0), (X1, Y0), (X1, 112.4), (106.4, 112.4), (106.4, 121.6), (X0, 121.6)], 2, SOLID)
-zone('in1_vb', 'VBUS', pcbnew.In1_Cu, [(104.2, 126.3), (120.5, 126.3), (120.5, 132.4), (122.4, 132.4), (122.4, Y1), (104.2, Y1)], 3, SOLID)
-# outer layers: GND pours, plus a +5V pour on B.Cu down the left column (L1 -> U3 ref, LDO, In1 +5V)
+zone('in1_5', '+5V', pcbnew.In1_Cu, [(X0, Y0), (X1, Y0), (X1, 112.4), (106.4, 112.4), (106.4, 121.6), (110.0, 121.6),
+                                     (110.0, Y1), (X0, Y1)], 2, SOLID)
+zone('in1_vb', 'VBUS', pcbnew.In1_Cu, [(106.8, 112.8), (109.3, 112.8), (109.3, 120.8), (106.8, 120.8)], 3, SOLID)
+# outer layers: GND pours; B.Cu also gets the VBUS entry pour (kept out from under J1's shell) and a +5V
+# pour feeding the LDO
 zone('fgnd', 'GND', pcbnew.F_Cu, BOARD, 0, pcbnew.ZONE_CONNECTION_THT_THERMAL)
 zone('bgnd', 'GND', pcbnew.B_Cu, BOARD, 0, pcbnew.ZONE_CONNECTION_THT_THERMAL)
-zone('b5', '+5V', pcbnew.B_Cu, [(X0, 111.6), (106.0, 111.6), (106.0, 123.4), (105.6, 123.4), (105.6, Y1), (X0, Y1)], 2, SOLID)
+zone('bvb', 'VBUS', pcbnew.B_Cu, [(101.4, 110.3), (106.5, 110.3), (109.15, 112.95), (109.15, 115.15),
+                                  (107.2, 115.15), (106.3, 112.2), (101.4, 112.2)], 2, SOLID)
+# F.Cu copy of the VBUS path: the In1 strip alone is too narrow (antipads) for the current of J1's south pins
+zone('fvb', 'VBUS', pcbnew.F_Cu, [(103.0, 109.8), (107.0, 109.8), (109.45, 112.4), (109.45, 120.2), (107.3, 120.2),
+                                  (107.3, 114.2), (105.8, 112.0), (103.0, 112.0)], 2, SOLID)
+zone('b5', '+5V', pcbnew.B_Cu, [(X0, 124.6), (106.9, 124.6), (106.9, 131.4), (X0, 131.4)], 2, SOLID)
 b.FindFootprintByReference('J1').SetLocalZoneConnection(SOLID)
 b.FindFootprintByReference('L1').SetLocalZoneConnection(SOLID)
-# J2/J3 GND pins can be boxed in by routing (one thermal spoke only); give them a solid connection
-for ref in ('J2', 'J3'):
+# connector GND pins can be boxed in by routing (one thermal spoke only); give them a solid connection
+for ref in ('J2', 'J3', 'J4', 'J5'):
     next(p for p in b.FindFootprintByReference(ref).Pads() if p.GetNumber() == '4').SetLocalZoneConnection(SOLID)
 filler = pcbnew.ZONE_FILLER(b)
 filler.Fill(b.Zones())
@@ -91,7 +105,7 @@ def stitch(netname, need, spacing, region, maxn, step=0.4):
         x = x0
         while x <= x1:
             p = pcbnew.VECTOR2I(mm(x), mm(y))
-            if all(s.Contains(p) for s in need) and not any(z.Outline().Contains(p) for z in noVia) and not onpad(p) and \
+            if all(s.Contains(p) for s in need) and not any(z.Outline().Collide(p, mm(0.35)) for z in noVia) and not onpad(p) and \
                     all(math.hypot(x - hx, y - hy) >= hr + 0.15 + 0.25 + 0.05 for hx, hy, hr in hs) and \
                     all(math.hypot(x - px, y - py) >= spacing for px, py in placed):
                 v = pcbnew.PCB_VIA(b)
@@ -113,13 +127,33 @@ def stitch(netname, need, spacing, region, maxn, step=0.4):
 
 R = 0.3 + 0.25 + 0.05  # via pad radius + zone clearance + margin
 fF = deflated(Z['fgnd'], pcbnew.F_Cu, R)
-pv = []  # VBUS reaches In1 through the scripted J1 / L1 vias
 p5 = stitch('+5V', [deflated(Z['b5'], pcbnew.B_Cu, 0.35), deflated(Z['in1_5'], pcbnew.In1_Cu, 0.35), fF],
-            0.9, (100.6, 111.8, 106.2, 120.4), 8, 0.3)
+            0.9, (100.6, 124.8, 106.6, 131.2), 8, 0.3)
 filler.Fill(b.Zones())
 pg = stitch('GND', [deflated(Z['bgnd'], pcbnew.B_Cu, R), fF], 2.5, (100.8, 100.8, 159.1, 133.5), 400, 0.5)
 filler.Fill(b.Zones())
-print('stitch vias: VBUS %d  +5V %d  GND %d' % (len(pv), len(p5), len(pg)))
+print('stitch vias: +5V %d  GND %d' % (len(p5), len(pg)))
+
+
+# silkscreen: port numbers and names on the connector side
+def silk(txt, x, y, size, rot=0):
+    t = pcbnew.PCB_TEXT(b)
+    t.SetText(txt)
+    t.SetLayer(pcbnew.F_SilkS)
+    t.SetTextSize(pcbnew.VECTOR2I(mm(size), mm(size)))
+    t.SetTextThickness(mm(0.15))
+    t.SetTextAngle(pcbnew.EDA_ANGLE(rot, pcbnew.DEGREES_T))
+    t.SetPosition(pcbnew.VECTOR2I(mm(x), mm(y)))
+    b.Add(t)
+
+
+for d in [d for d in b.GetDrawings() if d.GetClass() == 'PCB_TEXT' and d.GetLayer() == pcbnew.F_SilkS]:
+    b.Remove(d)
+    KEEP.append(d)
+for n, x in enumerate((110.4, 125.0, 139.6, 154.2), 1):
+    silk(str(n), x, 131.2, 1.5)
+silk('tisehub rev2', 132.3, 133.0, 1.0)
+silk('USB-C', 103.4, 117.135, 1.0, 90)
 
 # silkscreen: bottom passives keep their reference on B.Fab only (assembly drawing); ICs/connectors keep silk refs
 for f in b.Footprints():

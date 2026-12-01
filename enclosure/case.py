@@ -20,15 +20,13 @@ Z_FLOOR = -3.60                       # inner floor (USB-C reaches -3.4)
 Z_BOT = Z_FLOOR - 1.00                # outer bottom
 Z_SEAM = 3.30                         # parting line = lid ceiling
 Z_TOP = 4.40                          # outer top; connector shoulder face is at 4.30
-Z_POCKET = 3.80                       # ceiling over the 2 mm capacitors
 LIP_T, LIP_GAP, LIP_BOT = 0.75, 0.10, 1.75
 BEAD, GROOVE, BEAD_Z = 0.25, 0.20, 2.35   # snap: 0.15 mm interference while closing
 EDGE_BOT, EDGE_TOP = 1.2, 0.6         # edge fillets
-J_X = [107.6, 122.6, 137.6, 152.6]    # J2..J5 centres (STEP coords)
+J_X = [110.4, 125.0, 139.6, 154.2]    # J2..J5 centres (STEP coords)
 J_Y = -117.12
 J_W, J_L, J_R = 3.9, 22.3, 1.15       # lid opening: 3.6 x 22.0 connector face + 0.15
-CAPS = [(115.1, -103.4), (130.1, -103.4), (145.1, -103.4), (144.8, -108.6)]
-USB_X, USB_Z = 115.1, -1.78           # receptacle centre
+USB_Y, USB_Z = -117.135, -1.78        # receptacle centre (middle of the west short side)
 USB_W, USB_H = 9.25, 3.55             # wall slot
 CB_W, CB_H, CB_D = 12.0, 5.2, 0.5     # plug-overmould counterbore
 
@@ -51,9 +49,9 @@ def box(x0, x1, y0, y1, z0, z1):
     return cq.Workplane('XY').box(x1 - x0, y1 - y0, z1 - z0, centered=False).translate((x0, y0, z0))
 
 
-def stadium_y(w, h, y0, y1, x, z):
-    """Slot with rounded ends, running along Y, w wide in X and h tall in Z."""
-    return cq.Workplane('XZ', origin=(x, y1, z)).slot2D(w, h).extrude(y1 - y0)
+def stadium_x(w, h, x0, x1, y, z):
+    """Slot with rounded ends, running along X, w wide in Y and h tall in Z."""
+    return cq.Workplane('YZ', origin=(x0, y, z)).slot2D(w, h).extrude(x1 - x0)
 
 
 # ---------------- board data from KiCad ----------------
@@ -95,7 +93,7 @@ def supports(obstacles, side, reach=1.2, width=1.8, margin=0.25):
         return not any(r[0] < o[1] and r[1] > o[0] and r[2] < o[3] and r[3] > o[2] for o in obs)
 
     found = []
-    for edge, targets in (('N', (-24, 0, 24)), ('S', (-24, 4, 24)), ('W', (-9, 9)), ('E', (-9, 9))):
+    for edge, targets in (('N', (-24, 0, 24)), ('S', (-24, 0, 24)), ('W', (-9, 9)), ('E', (-9, 9))):
         length = hw if edge in 'NS' else hh
         for t in targets:
             cands = []
@@ -116,11 +114,11 @@ def supports(obstacles, side, reach=1.2, width=1.8, margin=0.25):
 
 
 # snap beads: (side, position along that side, length)
-SNAPS = [('N', -17, 7), ('N', 17, 7), ('S', 8, 7), ('S', 22, 5), ('W', 0, 9), ('E', 0, 9)]
-# lid lip: straight runs only (corners stay solid); the south run is interrupted by the USB slot
-_ux = USB_X - CX
-LIP_RUNS = [('N', -IW / 2 + 3, IW / 2 - 3), ('S', -IW / 2 + 3, _ux - 7), ('S', _ux + 7, IW / 2 - 3),
-            ('W', -IH / 2 + 3, IH / 2 - 3), ('E', -IH / 2 + 3, IH / 2 - 3)]
+SNAPS = [('N', -17, 7), ('N', 17, 7), ('S', -17, 7), ('S', 17, 7), ('W', -11, 5), ('W', 11, 5), ('E', 0, 9)]
+# lid lip: straight runs only (corners stay solid); the west run is interrupted by the USB slot
+_uy = USB_Y - CY
+LIP_RUNS = [('N', -IW / 2 + 3, IW / 2 - 3), ('S', -IW / 2 + 3, IW / 2 - 3),
+            ('W', -IH / 2 + 3, _uy - 7), ('W', _uy + 7, IH / 2 - 3), ('E', -IH / 2 + 3, IH / 2 - 3)]
 
 
 def strip(side, a, b, d0, d1, z0, z1):
@@ -168,26 +166,23 @@ def build(obstacles):
     for _, (x0, x1, y0, y1) in supports(obstacles, 'F'):
         lid = lid.union(box(x0, x1, y0, y1, BT + 0.05, Z_SEAM + 0.01).intersect(rbox(IW, IH, 0, Z_TOP, R_IN)))
 
-    # capacitor relief and connector openings
-    for x, y in CAPS:
-        px, py = loc(x, y)
-        lid = lid.cut(box(px - 4.15, px + 4.15, py - 2.6, py + 2.6, Z_SEAM - 0.05, Z_POCKET))
+    # connector openings
     for i, x in enumerate(J_X, 1):
         px, py = loc(x, J_Y)
         lid = lid.cut(rbox(J_W, J_L, 0, Z_TOP + 1, J_R, px, py))
         digit = cq.Workplane('XY', origin=(px, -BH / 2 + 2.9, Z_TOP - 0.3)).text(str(i), 3.2, 0.5, font='Arial', combine=False)
         lid = lid.cut(digit)
 
-    # USB-C: slot in the south wall, open upward so the board drops straight in; a lid tongue closes it
-    ux = USB_X - CX
-    y_out, y_in = -OH / 2, -IH / 2
-    hole = stadium_y(USB_W, USB_H, y_out - 1, y_in + 0.6, ux, USB_Z)
+    # USB-C: slot in the west wall, open upward so the board drops straight in; a lid tongue closes it
+    uy = USB_Y - CY
+    x_out, x_in = -OW / 2, -IW / 2
+    hole = stadium_x(USB_W, USB_H, x_out - 1, x_in + 0.6, uy, USB_Z)
     top_of_hole = USB_Z + USB_H / 2
-    notch = box(ux - USB_W / 2, ux + USB_W / 2, y_out - 1, y_in + 0.01, USB_Z, Z_SEAM)
+    notch = box(x_out - 1, x_in + 0.01, uy - USB_W / 2, uy + USB_W / 2, USB_Z, Z_SEAM)
     bottom = bottom.cut(hole).cut(notch)
-    tongue = box(ux - USB_W / 2 + 0.1, ux + USB_W / 2 - 0.1, y_out, y_in, top_of_hole, Z_SEAM + 0.01)
+    tongue = box(x_out, x_in, uy - USB_W / 2 + 0.1, uy + USB_W / 2 - 0.1, top_of_hole, Z_SEAM + 0.01)
     lid = lid.union(tongue.intersect(shell))
-    cbore = stadium_y(CB_W, CB_H, y_out - 1, y_out + CB_D, ux, USB_Z)
+    cbore = stadium_x(CB_W, CB_H, x_out - 1, x_out + CB_D, uy, USB_Z)
     bottom = bottom.cut(cbore)
     lid = lid.cut(cbore)
     return bottom.clean(), lid.clean()
@@ -208,7 +203,7 @@ def main():
         b = s.BoundingBox()
         if b.zmax > 4.5:
             groups['Magnetic_connectors'].append(s)
-        elif b.zmin > 1.4 and b.xlen > 6:
+        elif b.zmax < 0.1 and b.ylen > 6.5 and 3.5 < b.xlen < 5:   # 7343 caps, bottom side
             groups['Capacitors_150uF'].append(s)
         else:
             groups['Other_components'].append(s)

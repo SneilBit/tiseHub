@@ -1,5 +1,7 @@
-"""route_fixed.py <board.kicad_pcb>  - scripted, locked routes: USB 90-ohm pairs (W0.3/S0.2, pitch 0.5),
-crystal, hub analog pins and the decoupling stubs that sit between the pairs. Saved in place."""
+"""route_fixed.py <board.kicad_pcb>  - scripted, locked routes: the five USB 2.0 pairs (W0.3/S0.2, pitch 0.5,
+all on B.Cu over the solid In2 ground plane), crystal, hub analog pins, J1 fan-out and the VBUS power entry."""
+import json
+import os
 import sys
 import pcbnew
 
@@ -7,7 +9,6 @@ PCB = sys.argv[1]
 b = pcbnew.LoadBoard(PCB)
 mm = pcbnew.FromMM
 B, F = pcbnew.B_Cu, pcbnew.F_Cu
-# remove earlier routing
 KEEP = []
 for t in list(b.GetTracks()):
     b.Remove(t)
@@ -26,6 +27,8 @@ def net(n):
 
 def trk(n, pts, w=0.3, layer=B):
     for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
+        if abs(x1 - x2) < 1e-6 and abs(y1 - y2) < 1e-6:
+            continue
         t = pcbnew.PCB_TRACK(b)
         t.SetStart(V(x1, y1))
         t.SetEnd(V(x2, y2))
@@ -36,7 +39,7 @@ def trk(n, pts, w=0.3, layer=B):
         b.Add(t)
 
 
-def via(n, x, y, d=0.45, drill=0.3):
+def via(n, x, y, d=0.6, drill=0.3):
     v = pcbnew.PCB_VIA(b)
     v.SetPosition(V(x, y))
     v.SetViaType(pcbnew.VIATYPE_THROUGH)
@@ -48,129 +51,179 @@ def via(n, x, y, d=0.45, drill=0.3):
     b.Add(v)
 
 
-C_, A_ = 0.2, 0.5
+J1X, CY = 102.55, 117.135
 
 
-def hb(xs, y, h, d, sx=1):
-    """bump on a horizontal run starting at xs (travel direction sx), offset d=+-1 in y, depth h"""
-    c, a = C_, A_
-    pts = [(0, 0), (c, c), (c, h - c), (2 * c, h), (2 * c + a, h), (3 * c + a, h - c), (3 * c + a, c), (4 * c + a, 0)]
-    return [(xs + sx * u, y + d * v) for u, v in pts]
+def J(x, y):
+    """J1 fan-out coordinates, written as if the receptacle faced north (x across the pin row, smaller y is
+    further into the board), mapped onto the west-edge receptacle."""
+    return (J1X + (131.72 - y), CY + (x - 115.1))
 
 
-def vb(ys, x, h, d, sy=-1):
-    """bump on a vertical run starting at ys (travel direction sy), offset d=+-1 in x, depth h"""
-    return [(x + d * v, ys + sy * u) for u, v in [(p[0] - 0, p[1]) for p in
-            [(0, 0), (C_, C_), (C_, h - C_), (2 * C_, h), (2 * C_ + A_, h), (3 * C_ + A_, h - C_), (3 * C_ + A_, C_), (4 * C_ + A_, 0)]]]
+def jt(n, pts, w=0.2, layer=B):
+    trk(n, [J(*p) for p in pts], w, layer)
 
 
-# ---------------- DN1 (hub pins 1/2) -> F.Cu lane -> U4 (pin1 = DM, pin3 = DP)
-trk('/DN1_DM', [(126.5, 124.86), (126.5, 124.45), (125.95, 123.9), (125.45, 123.9)])
-trk('/DN1_DP', [(127.0, 124.86), (127.0, 124.0), (126.25, 123.25)])
-via('/DN1_DM', 125.45, 123.9)
-via('/DN1_DP', 126.25, 123.25)
-trk('/DN1_DM', [(125.45, 123.9), (113.6, 123.9), (113.6, 116.17)], layer=F)
-trk('/DN1_DP', [(126.25, 123.25), (125.0, 123.25), (124.85, 123.4)] + hb(118.3, 123.4, 0.89, -1, -1) + [(114.3, 123.4), (114.3, 118.07)], layer=F)
-via('/DN1_DM', 113.6, 116.17)
-via('/DN1_DP', 114.3, 118.07)
-trk('/DN1_DM', [(113.6, 116.17), (112.34, 116.17)])
-trk('/DN1_DP', [(114.3, 118.07), (112.34, 118.07)])
+def bump(p0, p1, side, h, at, flat=0.5, c=0.2):
+    """Length-matching bump on the axis-parallel run p0->p1, starting `at` mm along it; side=+1/-1 in the
+    other axis. Returns the points to splice between p0 and p1."""
+    (x0, y0), (x1, y1) = p0, p1
+    horiz = abs(y1 - y0) < 1e-6
+    assert horiz or abs(x1 - x0) < 1e-6, (p0, p1)
+    s = 1 if (x1 - x0 if horiz else y1 - y0) > 0 else -1
+    uv = [(0, 0), (c, c), (c, h - c), (2 * c, h), (2 * c + flat, h), (3 * c + flat, h - c), (3 * c + flat, c),
+          (4 * c + flat, 0)]
+    if horiz:
+        return [(x0 + s * (at + u), y0 + side * v) for u, v in uv]
+    return [(x0 + side * v, y0 + s * (at + u)) for u, v in uv]
 
-# ---------------- DN2 (pins 3/4) -> U5 (pin1 = DM upper, pin3 = DP lower), straight north
-trk('/DN2_DM', [(127.5, 124.86), (127.5, 123.307), (127.0, 122.807), (127.0, 119.6), (126.2, 118.8),
-                (126.2, 116.47), (126.5, 116.17), (127.34, 116.17)])
-trk('/DN2_DP', [(128.0, 124.86), (128.0, 123.1), (127.5, 122.6), (127.5, 118.07), (127.34, 118.07)])
 
-# ---------------- DN3 (pins 6/7) -> U6 west pins (pin3 = DM upper, pin1 = DP lower)
-trk('/DN3_DM', [(129.0, 124.86), (129.0, 123.0), (129.35, 122.65), (129.35, 116.47), (129.65, 116.17), (132.86, 116.17)])
-trk('/DN3_DP', [(129.5, 124.86), (129.5, 123.207), (129.85, 122.857)] + vb(121.8, 129.85, 0.8345, 1) + vb(120.1, 129.85, 0.8345, 1) + [(129.85, 118.37), (130.15, 118.07), (132.86, 118.07)])
+R = {}   # net -> polyline, so that bumps can be spliced in before the tracks are created
 
-# ---------------- DN4 (pins 8/9) -> lane east -> U7 west pins (pin3 = DM upper, pin1 = DP lower)
-trk('/DN4_DM', [(130.0, 124.86), (130.0, 123.896), (130.446, 123.45), (145.9, 123.45), (146.3, 123.05),
-                (146.3, 116.47), (146.6, 116.17), (147.86, 116.17)])
-trk('/DN4_DP', [(130.5, 124.86), (130.5, 124.25), (130.8, 123.95)] + hb(136.0, 123.95, 0.8345, 1) + hb(137.8, 123.95, 0.8345, 1) + [(146.254, 123.95), (146.8, 123.404),
-                (146.8, 118.37), (147.1, 118.07), (147.86, 118.07)])
+# ---------------- downstream pairs: hub north face -> ESD array beside each connector (no vias)
+R['/DN1_DM'] = [(128.9, 124.86), (128.9, 123.9), (128.0, 123.0), (128.0, 122.6), (127.5, 122.1), (114.8, 122.1),
+                (114.0, 121.3), (114.0, 116.47), (114.3, 116.17), (115.14, 116.17)]
+R['/DN1_DP'] = [(129.4, 124.86), (129.4, 123.7), (128.5, 122.8), (128.5, 122.3), (127.8, 121.6), (115.7, 121.6),
+                (115.3, 121.2), (115.3, 118.07), (115.14, 118.07)]
+R['/DN2_DM'] = [(129.9, 124.86), (129.9, 123.307), (129.4, 122.807), (129.4, 119.6), (128.6, 118.8),
+                (128.6, 116.47), (128.9, 116.17), (129.74, 116.17)]
+R['/DN2_DP'] = [(130.4, 124.86), (130.4, 123.1), (129.9, 122.6), (129.9, 118.07), (129.74, 118.07)]
+R['/DN3_DM'] = [(131.4, 124.86), (131.4, 123.9), (132.65, 122.65), (132.65, 116.47), (132.95, 116.17),
+                (134.86, 116.17)]
+R['/DN3_DP'] = [(131.9, 124.86), (131.9, 124.107), (133.15, 122.857), (133.15, 118.37), (133.45, 118.07),
+                (134.86, 118.07)]
+R['/DN4_DM'] = [(132.4, 124.86), (132.4, 124.35), (132.85, 123.9), (147.5, 123.9), (147.9, 123.5),
+                (147.9, 116.47), (148.2, 116.17), (149.46, 116.17)]
+R['/DN4_DP'] = [(132.9, 124.86), (132.9, 124.7), (133.2, 124.4), (147.854, 124.4), (148.4, 123.854),
+                (148.4, 118.37), (148.7, 118.07), (149.46, 118.07)]
 
-# ---------------- upstream, J1 on the bottom edge (pads face north, y 127.67):
-# J1 -> (B, west) -> U3 (old J1 area) -> vias -> F.Cu lane east (south of the DN1 lane) -> vias in the
-# channel left of hub pins 30/31 (below the crystal lines) -> hub.  U3 channels: pins 1/6 = DM (top), 3/4 = DP.
-# J1 fan-out: DP pads B6/A6 joined behind the pin row; DM A7 -> via -> 1 mm F.Cu jumper -> via -> B7
-trk('/USB_DP', [(114.35, 127.67), (114.35, 125.8)], w=0.2)
-trk('/USB_DP', [(115.35, 127.67), (115.35, 125.8), (114.35, 125.8)], w=0.2)
-trk('/USB_DM', [(114.85, 127.67), (114.85, 126.45)], w=0.2)
-via('/USB_DM', 114.85, 126.45)
-trk('/USB_DM', [(114.85, 126.45), (115.85, 126.45)], w=0.25, layer=F)
-via('/USB_DM', 115.85, 126.45)
-trk('/USB_DM', [(115.85, 127.67), (115.85, 126.45)], w=0.2)
-# pair west to U3 east column (DM top 124.6, GND 125.55, DP bottom 126.5)
-trk('/USB_DM', [(115.85, 126.45), (115.85, 125.3), (111.0, 125.3), (110.3, 124.6), (108.54, 124.6)])
-trk('/USB_DP', [(114.35, 125.8), (111.0, 125.8), (110.3, 126.5), (108.54, 126.5)])
-trk('GND', [(108.54, 125.55), (109.8, 125.55), (110.0, 125.75)], w=0.3)
-via('GND', 110.0, 125.75, 0.5, 0.3)
-# U3 west column -> vias; +5V reference pin -> stub into the B.Cu +5V pour
-trk('/USB_DM', [(106.26, 124.6), (105.3, 124.6)])
-trk('/USB_DP', [(106.26, 126.5), (105.3, 126.5)])
-trk('+5V', [(106.26, 125.55), (105.25, 125.55)], w=0.3)
-via('/USB_DM', 105.3, 124.6)
-via('/USB_DP', 105.3, 126.5)
-# F.Cu lane (DM north 124.6, DP south 125.1) east, then down to the channel vias
-trk('/USB_DM', [(105.3, 124.6), (120.2, 124.6), (122.8, 127.2), (122.8, 128.95)], layer=F)
-trk('/USB_DP', [(105.3, 126.5), (106.7, 125.1), (119.993, 125.1), (122.0, 127.107), (122.0, 128.3)], layer=F)
-via('/USB_DP', 122.0, 128.3)
-via('/USB_DM', 122.8, 128.95)
-trk('/USB_DP', [(122.0, 128.3), (125.56, 128.3)])
-trk('/USB_DM', [(122.8, 128.95), (122.95, 128.8), (125.56, 128.8)])
-# J1 power/CC pins: vias just north of the pin row (the pair runs above them)
-trk('VBUS', [(112.65, 127.67), (112.65, 126.55)], w=0.6)
-trk('VBUS', [(117.55, 127.67), (117.55, 126.55)], w=0.6)
-via('VBUS', 112.65, 126.55, 0.7, 0.35)
-via('VBUS', 117.55, 126.55, 0.7, 0.35)
-trk('GND', [(111.85, 127.67), (111.85, 127.0), (111.7, 126.55)], w=0.4)
-trk('GND', [(118.35, 127.67), (118.35, 127.0), (118.6, 126.55)], w=0.4)
-via('GND', 111.7, 126.55, 0.6, 0.3)
-via('GND', 118.6, 126.55, 0.6, 0.3)
-trk('/CC2', [(113.35, 127.67), (113.35, 126.9), (113.6, 126.45)], w=0.2)
-via('/CC2', 113.6, 126.45)
-trk('/CC1', [(116.35, 127.67), (116.35, 126.4), (116.6, 126.0)], w=0.2)
-via('/CC1', 116.6, 126.0)
-# L1 (VBUS -> +5V, all four ports' current): VBUS side to the In1 VBUS plane through three vias
-trk('VBUS', [(105.4, 130.99), (105.4, 131.9)], w=0.8)
-trk('VBUS', [(104.6, 131.9), (106.2, 131.9)], w=0.8)
-for vx in (104.6, 105.4, 106.2):
-    via('VBUS', vx, 131.9, 0.6, 0.3)
-# R3 (VBUS_DET divider, top) pad 1 -> In1 VBUS plane. No room for a via in the plane notch next to R3, so a thin
-# sense track runs north in the gap between the J1 shell keepout and the USB channel vias, then hops on F.Cu to a
-# via inside the plane. Scripted so the autorouter can't leave it unrouted (same geometry as the committed board).
-trk('VBUS', [(121.4, 133.225), (120.6153, 132.4403), (120.6153, 128.6774), (120.8875, 128.4052)], w=0.15)
-via('VBUS', 120.8875, 128.4052, 0.6, 0.3)
-trk('VBUS', [(120.8875, 128.4052), (120.8875, 128.3161), (119.4935, 126.9221)], w=0.15, layer=F)
-via('VBUS', 119.4935, 126.9221, 0.6, 0.3)
+# ---------------- upstream pair: hub pins 31/30 -> U3 (ESD)
+R['/USB_DP'] = [(127.96, 128.3), (125.5, 128.3), (124.6, 129.2), (110.45, 129.2), (109.75, 128.5), (109.75, 126.64)]
+R['/USB_DM'] = [(127.96, 128.8), (125.7, 128.8), (124.8, 129.7), (108.55, 129.7), (107.85, 129.0), (107.85, 126.64)]
 
-# ---------------- crystal (no vias) and hub analog pins; west pins fan out north, crystal NW of the hub
-trk('/XTALIN', [(125.56, 127.3), (121.1, 127.3), (120.6, 126.8), (120.6, 120.6)], w=0.2)         # -> C16 pad 1
-trk('/XTALIN', [(120.6, 122.3), (119.15, 122.3)], w=0.2)                                         # -> Y1 pin 1
-trk('/XTALOUT', [(125.56, 127.8), (120.6, 127.8), (120.1, 127.3), (120.1, 125.9), (119.7, 125.5),
-                 (117.45, 125.5), (117.45, 124.5), (115.6, 124.5)], w=0.2)                       # Y1 pin 3, C17
-trk('+3V3', [(125.56, 125.8), (125.0, 125.8), (124.6, 125.4), (124.6, 123.47)], w=0.25)          # pin36 -> C6
-trk('/RBIAS', [(125.56, 126.3), (123.5, 126.3), (123.0, 125.8), (123.0, 123.72)], w=0.25)        # pin35 -> R5
-trk('/PLLFILT', [(125.56, 126.8), (121.9, 126.8), (121.4, 126.3), (121.4, 123.67)], w=0.25)      # pin34 -> C15
-trk('+3V3', [(128.5, 124.86), (128.5, 122.4), (128.425, 122.325), (128.425, 121.775)], w=0.25)  # pin5 -> C7
-trk('GND', [(128.425, 120.225), (128.425, 119.15)], w=0.3)
-via('GND', 128.425, 119.15, 0.5, 0.3)
-trk('+3V3', [(125.56, 129.3), (124.13, 129.3), (123.6, 129.83)], w=0.25)                       # pin29 -> C11
-trk('+3V3', [(131.44, 125.8), (132.3, 125.8), (132.4, 125.9), (132.925, 125.9)], w=0.25)       # pin10 -> C8
+# length matching: [net, index of the run's first point, side, depth, offset along the run]
+spec = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'bumps.json')
+BUMPS = json.load(open(spec)) if os.path.exists(spec) else []
+for n, i, side, h, at in sorted(BUMPS, key=lambda s: (s[0], -s[1], -s[4])):
+    p = R[n]
+    p[i + 1:i + 1] = bump(p[i], p[i + 1], side, h, at)
+for n, p in R.items():
+    trk(n, p)
 
-# hub exposed pad: 3x3 tented GND vias (the EP is the hub's main ground)
+# ESD array -> connector pins (J2/J3 are left of their arrays, J4/J5 right)
+for port, esd_x, pin_x in ((1, 112.86, 110.4), (2, 127.46, 125.0), (3, 137.14, 139.6), (4, 149.46 + 2.28, 154.2)):
+    s = 1 if pin_x > esd_x else -1
+    for sig, y0, y1 in (('M', 116.17, 116.02), ('P', 118.07, 118.22)):
+        trk('/DN%d_D%sE' % (port, sig), [(esd_x, y0), (pin_x - s * 1.2, y0), (pin_x - s * 1.05, y1), (pin_x, y1)])
+# U3 to J1: pair runs north between J1's pads and J2's pins
+trk('/USB_DM', [(107.85, 124.36), (107.85, 123.75), (108.7, 122.9), (108.7, 118.465), J(116.0, 126.0)])
+trk('/USB_DP', [(109.75, 124.36), (109.75, 123.85), (109.2, 123.3), (109.2, 117.855), (108.8, 117.455),
+                J(115.42, 125.8)])
+# J1 fan-out: DP pads B6/A6 joined behind the pin row; DM pad A7 hops to B7 on F.Cu (the only pair vias)
+jt('/USB_DP', [(114.35, 127.67), (114.35, 127.2), (114.28, 127.13), (114.28, 125.8), (115.42, 125.8),
+               (115.42, 127.13), (115.35, 127.2), (115.35, 127.67)])
+jt('/USB_DM', [(114.85, 127.67), (114.85, 126.6)])
+via('/USB_DM', *J(114.85, 126.6))
+jt('/USB_DM', [(114.85, 126.6), (115.4, 126.6), (116.0, 126.0)], 0.25, F)
+via('/USB_DM', *J(116.0, 126.0))
+jt('/USB_DM', [(115.85, 127.67), (115.85, 126.15), (116.0, 126.0)])
+
+# J1 power, ground and CC pins
+for x in (112.65, 117.55):
+    jt('VBUS', [(x, 127.67), (x, 126.55)], 0.5)
+    via('VBUS', *J(x, 126.55), 0.7, 0.4)
+via('VBUS', 108.67, 114.685, 0.7, 0.4)
+for x, vx in ((111.85, 111.7), (118.35, 118.6)):
+    jt('GND', [(x, 127.67), (x, 127.0), (vx, 126.55)], 0.4)
+    via('GND', *J(vx, 126.55))
+jt('/CC2', [(113.35, 127.67), (113.35, 126.9), (113.6, 126.45)])
+via('/CC2', *J(113.6, 126.45))
+jt('/CC1', [(116.35, 127.67), (116.35, 126.6), (116.75, 126.2)])
+via('/CC1', *J(116.75, 126.2))
+# PRTPWR1 (hub pin 12 -> port 1 switch): the longest slow net, which the autorouter tends to give up on
+trk('/PRTPWR1', [(133.84, 126.8), (134.65, 126.8)], 0.2)
+via('/PRTPWR1', 134.65, 126.8)
+trk('/PRTPWR1', [(134.65, 126.8), (134.65, 123.0), (133.85, 122.2), (118.4, 122.2), (117.8, 121.6), (117.8, 112.6),
+                 (117.2, 112.0), (109.2, 112.0), (108.6, 111.4), (108.6, 105.0), (106.9, 103.3), (105.9, 103.3)], 0.2, F)
+via('/PRTPWR1', 105.9, 103.3)
+trk('/PRTPWR1', [(105.9, 103.3), (106.7, 103.3), (106.9, 103.5), (106.9, 104.2)], 0.15)
+# PRTPWR2 (hub pin 16 -> port 2 switch), same treatment
+trk('/PRTPWR2', [(133.84, 128.8), (134.65, 128.8)], 0.2)
+via('/PRTPWR2', 134.65, 128.8)
+trk('/PRTPWR2', [(134.65, 128.8), (135.4, 128.05), (135.4, 112.6), (134.8, 112.0), (123.8, 112.0), (122.7, 110.9),
+                 (122.7, 106.0), (121.9, 105.2), (120.0, 105.2), (119.4, 104.6), (119.4, 103.3)], 0.2, F)
+via('/PRTPWR2', 119.4, 103.3)
+trk('/PRTPWR2', [(119.4, 103.3), (121.3, 103.3), (121.5, 103.5), (121.5, 104.2)], 0.15)
+# CC pins -> their 5.1k resistors, on F.Cu around J1's shell pads (nothing may run under the shell on B.Cu)
+trk('/CC2', [J(113.6, 126.45), (103.9, 115.635), (103.22, 116.315), (103.22, 122.55)], 0.2, F)
+via('/CC2', 103.22, 122.55)
+trk('/CC2', [(103.22, 122.55), (103.22, 123.5)], 0.2)
+trk('/CC1', [J(116.75, 126.2), (107.5, J(116.75, 126.2)[1]), (107.0, 119.285), (107.0, 122.15), (106.6, 122.55)], 0.2, F)
+via('/CC1', 106.6, 122.55)
+trk('/CC1', [(106.6, 122.55), (106.22, 122.93), (106.22, 123.5)], 0.2)
+# VBUS: connector -> L1 / C3 (finish.py adds a B.Cu pour around this)
+trk('VBUS', [J(112.65, 126.55), (108.67, 114.685), (108.67, 113.0), (106.47, 110.8), (104.0, 110.8),
+             (102.2, 110.8)], 0.8)
+# vias that tie the F.Cu VBUS pour (finish.py) to the B.Cu entry pour at L1
+for x, y in ((105.1, 111.1), (105.85, 111.1), (106.6, 111.55)):
+    via('VBUS', x, y)
+# L1 output -> +5V plane through three vias
+trk('+5V', [(104.0, 109.2), (104.0, 108.0)], 0.9)
+trk('+5V', [(103.1, 108.0), (104.9, 108.0)], 0.8)
+for x in (103.1, 104.0, 104.9):
+    via('+5V', x, 108.0)
+# VBUS sense for the hub (divider R3/R4): thin F.Cu run from J1's south VBUS via
+trk('VBUS', [(123.8, 133.22), (122.6, 133.22)], 0.2)
+via('VBUS', 122.6, 133.22)
+trk('VBUS', [(122.6, 133.22), (109.5, 133.22), (108.0, 131.72), (108.0, 121.6), (108.45, 121.15), (108.45, 119.99),
+             (108.045, 119.585), J(117.55, 126.55)], 0.2, F)
+
+# U3 reference pins: GND via under the body, +5V via just below
+trk('GND', [(108.8, 124.36), (108.8, 125.46)], 0.3)
+via('GND', 108.8, 125.46)
+trk('+5V', [(108.8, 126.64), (108.8, 127.75)], 0.3)
+via('+5V', 108.8, 127.75)
+
+# ---------------- crystal (no vias) and hub analog pins
+trk('/XTALIN', [(127.96, 127.3), (122.7, 127.3), (122.3, 126.9), (122.3, 124.4), (121.62, 123.72), (121.4, 123.72),
+                (119.55, 123.8)], 0.2)
+trk('/XTALOUT', [(127.96, 127.8), (118.4, 127.8), (117.85, 127.25), (117.85, 126.0)], 0.2)
+trk('/XTALOUT', [(117.85, 126.67), (116.0, 126.67)], 0.2)
+trk('/PLLFILT', [(127.96, 126.8), (123.9, 126.8), (123.2, 126.1), (123.2, 124.67)], 0.25)
+trk('/RBIAS', [(127.96, 126.3), (125.7, 126.3), (124.8, 125.4), (124.8, 124.72)], 0.25)
+trk('+3V3', [(127.96, 125.8), (127.2, 125.8), (126.4, 125.0), (126.4, 124.67)], 0.25)
+trk('+3V3', [(130.9, 124.86), (130.9, 122.6), (131.75, 121.75), (131.75, 121.28)], 0.25)
+trk('GND', [(131.75, 119.72), (131.75, 118.65)], 0.3)
+via('GND', 131.75, 118.65)
+trk('+3V3', [(127.96, 129.3), (127.2, 129.3), (126.0, 130.5)], 0.25)
+trk('+3V3', [(133.84, 125.8), (134.7, 125.8), (134.8, 125.9), (135.32, 125.9)], 0.25)
+
+# hub exposed pad: 3x3 GND vias (the EP is the hub's main ground)
 for dx in (-1.1, 0, 1.1):
     for dy in (-1.1, 0, 1.1):
-        via('GND', 128.5 + dx, 127.8 + dy, 0.5, 0.3)
+        via('GND', 130.9 + dx, 127.8 + dy)
+
+# RESET_N (hub pin 26 -> U12) and SDA/NON_REM1 (pin 22 -> R9): boxed in at the hub's south pins, so the
+# autorouter leaves them open. Short escape on B.Cu, long run on F.Cu.
+trk('/RESET_N', [(129.4, 130.74), (129.4, 131.9)], 0.2)
+via('/RESET_N', 129.4, 131.9)
+trk('/RESET_N', [(129.4, 131.9), (130.15, 132.65), (137.3, 132.65), (137.6, 132.95)], 0.2, F)
+via('/RESET_N', 137.6, 132.95)
+trk('/RESET_N', [(137.6, 132.95), (138.96, 132.95)], 0.2)
+trk('/SDA_NR1', [(131.4, 130.74), (131.4, 131.85)], 0.2)
+via('/SDA_NR1', 131.4, 131.85)
+trk('/SDA_NR1', [(131.4, 131.85), (131.4, 131.55), (131.85, 131.1), (148.0, 131.1), (151.675, 127.425)], 0.2, F)
+via('/SDA_NR1', 151.675, 127.425)
+trk('/SDA_NR1', [(151.675, 127.425), (151.675, 126.2)], 0.2)
+
+# hub pin 11 (GND): tie it inward to the exposed pad, so it cannot be left on an unconnected sliver of pour
+trk('GND', [(133.84, 126.3), (132.95, 126.3), (132.55, 126.7), (132.0, 126.7)], 0.2)
 
 pcbnew.SaveBoard(PCB, b)
 
-# pair length report
 L = {}
 for t in b.GetTracks():
-    if t.GetClass() == 'PCB_TRACK':
+    if t.GetClass() == 'PCB_TRACK' and t.GetLayer() == B:
         L[t.GetNetname()] = L.get(t.GetNetname(), 0) + pcbnew.ToMM(t.GetLength())
 for p in ('/DN1_D', '/DN2_D', '/DN3_D', '/DN4_D', '/USB_D'):
-    print(p, 'P %.2f M %.2f skew %.2f mm' % (L[p + 'P'], L[p + 'M'], abs(L[p + 'P'] - L[p + 'M'])))
+    print(p, 'P %.2f M %.2f  P-M %+.2f mm' % (L[p + 'P'], L[p + 'M'], L[p + 'P'] - L[p + 'M']))
