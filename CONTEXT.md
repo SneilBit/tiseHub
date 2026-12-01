@@ -21,6 +21,12 @@ The board is 59.89 × 34.27 mm, with its origin at (100,100).
   0.25 necks at the switch and +5V pins, 0.2 necks at J1 and some hub pins, 0.2 taps with no load current (ESD
   reference pins U4-U7.5, VBUS sense). No 0.15 left. Square corners are 45 degree chamfers or re-routes; T branches
   stay at 90, and the few corners left are buried in pads or vias. `fab/` regenerated.
+- PRTPWR pull-ups (2026-12-01, user asked; this branch only): R19-R22, 10k 0603 (RC0603FR-0710KL) from PRTPWR1-4 to
+  +3V3, bottom side, each beside its own trace (`tools/layout/pullups.py`; existing routing only split at the taps).
+  This is the hub's battery-charging strap (DS00001692E Table 3-3 and Fig. 4-1): ports should power up with only an
+  adapter, no host. Checked against the datasheets only, not on hardware. Limits: switches give about 0.7 A (the
+  charging-port mode expects 1.5 A); after an overcurrent with no host a port stays off until reset or replug; how
+  the bands detect and charge is unknown.
 - Vias 0.6/0.3. Stack-up (JLC04161H-7628 values, ENIG chosen as a placeholder) is stored in the board.
 - Checks: DRC 0 violations / 0 unconnected / 0 parity; ERC 4 lib_symbol_mismatch warnings (J2-J5). `fab/` regenerated from this board.
 - `tisehub.kicad_dru` allows J1's 0.19 mm pad-to-peg gap (the pcb-design template rules flag the same 4 spots).
@@ -31,6 +37,28 @@ The board is 59.89 × 34.27 mm, with its origin at (100,100).
 - XTALOUT runs about 2.5 mm at 0.25 mm gap from USB_DP at the hub escape.
 - 9 vias in the hub exposed pad: specify filled/capped, or accept tented.
 - 5 x trace width spacing between pairs not systematically checked. No signal or hardware test.
+
+## Schematic review (2026-12-01, against datasheets and Microchip's checklist; no hardware test, nothing changed yet)
+Checked OK: U1-U12 and J1 pin connections (exported netlist), RBIAS, crystal and load caps, CRFILT/PLLFILT, reset
+supervisor (needed because it covers the hub's 3.3 V rise-time limit), switch polarity, ESD pinout, 9 vias under U1. ERC unchanged.
+User figures (corrected): a band draws about 150 mA, charging included (earlier "500 mA" no longer applies).
+Four bands plus hub is about 0.75 A: fine from a 5 V 1.5 A source, over a 500 mA PC port beyond two bands.
+
+Open problems, most serious first:
+1. Data may fail: the hub is strapped bus-powered (CFG_SEL=10), so each port may give only 100 mA. A host should refuse
+   a device whose descriptor asks for more (USB 2.0 rule). NEEDED: the band's MaxPower value. If over 100 mA, the bands will not run as built.
+   DECIDED (user): stay bus-powered. The MaxPower check is still outstanding.
+2. Inrush (caused by the PRTPWR pull-ups): all four switches turn on together into 4 x 150 uF, estimated 2.4 A for about
+   1 ms, up to 3.5 A. Proposed: stagger with 1 / 2.2 / 4.7 uF from PRTPWR2-4 to GND (untested).
+3. Switch limit: no change needed (300 ohm gives 0.53 A minimum, well above 150 mA).
+4. DONE: R7 (CFG_SEL1 pull-up) changed 100k -> 10k. R10 added (user): 100k from CFG_SEL1 to GND, DNP, bottom side at
+   (140.8, 122.9). Bus-powered (default): R7 fitted, R10 empty. Self-powered: REMOVE R7 and fit R10 (both fitted still
+   reads high). Placed by `tools/layout/cfgpd.py`; export placement files with `--exclude-dnp`.
+5. Adapter-only charging: datasheet claims CDP only and describes no D+/D- charger signature. Test with a band.
+6. J2-J5: no drawing in the project and band pinout unknown. NEEDED before ordering.
+
+Minor: U1 footprint pads sit about 0.15-0.25 mm further out than Microchip's land pattern; no via under U8-U11 pads;
+no ferrite on VDDA33 and USB shield tied straight to GND (both differ from the checklist); more vias wanted near L1.
 
 ## Case (the work of this branch)
 State: **generated for the current board** with the user's styling and committed; not printed.
@@ -64,8 +92,9 @@ counterbore, the mating magnetic plug (pitch changed from 15 to 14.6 mm), connec
 ## Layout pipeline (`tools/layout/`)
 `run_all.sh` rebuilds in `tools/layout/work/` (gitignored) from `base3.kicad_pcb`; it never touches the real board.
 Steps: `place.py` -> `set_rules.py` -> `route_fixed.py` (+ `bumps.json`) -> `prep.py` -> Freerouting CLI v2.6.0
-(`tools/bin/freerouting-cli.exe`, gitignored) -> `finish.py` -> `tidy.py` -> `polish.py` -> `stackup.py` -> DRC.
-(`polish.py` was run on the committed board; it has not been tried on a fresh pipeline build.)
+(`tools/bin/freerouting-cli.exe`, gitignored) -> `finish.py` -> `tidy.py` -> `polish.py` -> `pullups.py` -> `cfgpd.py` -> `stackup.py` -> DRC.
+(`polish.py` and `pullups.py` were run on the committed board; neither has been tried on a fresh pipeline build.)
+The committed schematic has been re-saved by KiCad and edited since `gen.py` wrote it: do not regenerate over it.
 - The router gives the same result for the same input but is very sensitive to small changes. If a rebuild leaves
   connections open, change something small (the board came out clean with edge keepout `K = 0.50` in `prep.py`)
   or try several variants in parallel.

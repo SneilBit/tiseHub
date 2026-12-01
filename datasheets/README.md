@@ -12,9 +12,10 @@
 | ABM8_Abracon_crystal_datasheet.pdf | Y1 ABM8-24.000MHZ-R60-D-1-W-T | 24MHz crystal |
 | BLM18KG121TN1_Murata_ferrite_datasheet.pdf | L1-L5 BLM18KG121TN1D | Ferrite beads (check current rating) |
 
+| USB2514B_schematic_checklist_RevA.pdf | U1 USB2514B | Microchip schematic checklist (straps, VBUS_DET, filters, inrush) |
+| MCP100_Microchip_datasheet.pdf | U12 MCP100-300 | 3.3 V reset supervisor |
+
 ## Download manually (sites block automated downloads)
-- USB2514B Schematic Checklist (Microchip):
-  https://www.microchip.com/content/dam/mchp/documents/OTH/ProductDocuments/SupportingCollateral/SchematicChecklistUSB2514BQFNRevA.pdf
 - AN26.2 - Implementation (schematic + layout) Guidelines for Microchip USB hubs:
   https://www.microchip.com/en-us/application-notes/an262
 - AN26.21 - USB Design Checklist:

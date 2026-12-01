@@ -366,7 +366,7 @@ C('C16', '27pF', 33.02, 205.74, 'XTALIN', spec='50V C0G')
 C('C17', '27pF', 58.42, 205.74, 'XTALOUT', spec='50V C0G')
 
 R('R6', '100k', 33.02, 233.68, 'CFG_SEL0', 'GND')
-R('R7', '100k', 45.72, 233.68, '+3V3', 'CFG_SEL1')
+R('R7', '10k', 45.72, 233.68, '+3V3', 'CFG_SEL1')
 R('R9', '100k', 58.42, 233.68, 'SDA_NR1', 'GND')
 R('R8', '100k', 71.12, 233.68, 'SUSP_NR0', 'GND')
 text('Straps (sampled at RESET_N release):\nCFG_SEL[1:0] = 10 -> default config, bus-powered\nNON_REM[1:0] = 00 -> all ports removable\nPRTPWR/OCS: active-high enables, active-low OC', 25.4, 264.16)
@@ -411,6 +411,19 @@ text('ILIMIT 300R 1% -> 0.53-0.88A per port (0.7A typ).  FAULT/ pulled to 3V3 (h
      'Bus-powered hub: the upstream supplies ~500mA total; heavy loads on several ports will overload it.\n'
      'VBUS_DET divider taken from upstream VBUS (before L1) per datasheet pin description.',
      279.4, 393.7)
+
+# PRTPWR pull-ups: battery-charging straps. Added last so that earlier UUIDs do not change.
+for n in range(1, 5):
+    part('Device:R', 'R%d' % (18 + n), '10k', 83.82 + (n - 1) * 15.24, 233.68, {'1': '+3V3', '2': 'PRTPWR%d' % n},
+         footprint=R0603, extra={'Tolerance': '1%', 'MPN': 'RC0603FR-0710KL', 'Manufacturer': 'Yageo'})
+text('R19-R22: PRTPWR[4:1] pull-ups enable battery charging\n(DS00001692E Table 3-3, Fig. 4-1): ports power up with no host.', 83.82, 259.08)
+
+# R10: optional CFG_SEL1 pull-down, not fitted. Added last so that earlier UUIDs do not change.
+at = len(items)
+part('Device:R', 'R10', '100k DNP', 15.24, 233.68, {'1': 'CFG_SEL1', '2': 'GND'},
+     footprint=R0603, extra={'Tolerance': '1%', 'MPN': 'RC0603FR-07100KL', 'Manufacturer': 'Yageo'})
+items[at][items[at].index(['dnp', 'no'])] = ['dnp', 'yes']
+text('R10 DNP. Self-powered: remove R7, fit R10.', 12.7, 281.94)
 
 # ---------------------------------------------------------------- write schematic
 sch = ['kicad_sch', ['version', '20250114'], ['generator', Q('eeschema')], ['generator_version', Q('9.0')],
