@@ -1,5 +1,5 @@
 #!/bin/bash
-# Full layout pipeline: placement -> rules -> scripted routes -> DSN -> Freerouting -> finish -> MPN fields -> DRC.
+# Full layout pipeline: placement -> rules -> scripted routes -> DSN -> Freerouting -> finish -> MPN fields -> polish -> DRC.
 # Builds in tools/layout/work/ (gitignored) from tools/layout/base3.kicad_pcb and the project files in the repo root.
 # It does NOT touch the real tisehub.kicad_pcb: after checking work/drc.rpt, copy work/tisehub.kicad_pcb to the repo root.
 # Needs KiCad 10 and tools/bin/freerouting-cli.exe (Freerouting CLI v2.6.0, gitignored; from github.com/freerouting/freerouting).
@@ -25,6 +25,7 @@ grep -E "Auto-routing stage completed" fr.log | sed 's/.*final score/final score
 cp tisehub.kicad_pcb prerouted.kicad_pcb
 "$PY" -I "$L/finish.py" tisehub.kicad_pcb tisehub.ses tisehub.kicad_pcb 2>&1 | { grep -v -E "swig|image handler" || true; }
 "$PY" -I "$L/tidy.py" tisehub.kicad_pcb 2>&1 | { grep -v -E "swig|image handler" || true; }
+"$PY" -I "$L/polish.py" tisehub.kicad_pcb 2>&1 | { grep -v -E "swig|image handler" || true; }
 "$PY" -I "$L/stackup.py" tisehub.kicad_pcb
 "$K" pcb drc --schematic-parity --severity-all --units mm -o drc.rpt tisehub.kicad_pcb | tail -3
 grep -E '^\[' drc.rpt | sed 's/(.*//' | sort | uniq -c | sort -rn || true
