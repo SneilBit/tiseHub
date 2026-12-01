@@ -1,4 +1,6 @@
-"""Parametric snap-fit case for tisehub.  Run from anywhere:  python enclosure/case.py
+"""Parametric slim snap-fit case for tisehub: Mac mini style - corners rounded in plan view, straight sides,
+flat top and bottom with crisp edges.
+The top face is level with the first step of the magnetic connectors; their upper part stands proud.  Run from anywhere:  python enclosure/case.py
 Needs cadquery and KiCad 10.  Exports STEP/STL into enclosure/out/.
 Model frame: X/Y centred on the board, Z = 0 at the board's bottom face, +Z = connector side."""
 import json, os, subprocess, tempfile
@@ -14,21 +16,26 @@ PCB = os.path.join(ROOT, 'tisehub.kicad_pcb')
 BW, BH, BT = 59.89, 34.27, 1.6        # board
 CX, CY = 129.945, -117.135            # board centre in KiCad STEP coordinates
 GAP = 0.20                            # board edge to cavity wall
-WALL = 1.60
-R_OUT, R_IN = 3.0, 0.5                # vertical corner radii
+WALL = 2.20                           # thick enough to carry the large corner radius over a square-cornered board
+R_OUT, R_IN = 5.0, 0.6                # vertical corner radii
 Z_FLOOR = -3.60                       # inner floor (USB-C reaches -3.4)
-Z_BOT = Z_FLOOR - 1.00                # outer bottom
-Z_SEAM = 3.30                         # parting line = lid ceiling
-Z_TOP = 4.40                          # outer top; connector shoulder face is at 4.30
-LIP_T, LIP_GAP, LIP_BOT = 0.75, 0.10, 1.75
-BEAD, GROOVE, BEAD_Z = 0.25, 0.20, 2.35   # snap: 0.15 mm interference while closing
-EDGE_BOT, EDGE_TOP = 1.2, 0.6         # edge fillets
+Z_BOT = Z_FLOOR - 1.40                # outer bottom (leaves 0.5 under the USB plug counterbore)
+Z_SEAM = 0.0                          # parting line = board bottom face
+Z_CEIL = BT + 0.05                    # lid underside over the board
+J_STEP = 1.2                          # height of the connector's first base above the board
+Z_TOP = BT + J_STEP                   # outer top, level with that base
+LIP_T, LIP_GAP, LIP_BOT = 0.90, 0.10, -1.70
+BEAD, GROOVE, BEAD_Z = 0.25, 0.20, -1.05   # snap: 0.15 mm interference while closing
 J_X = [110.4, 125.0, 139.6, 154.2]    # J2..J5 centres (STEP coords)
 J_Y = -117.12
-J_W, J_L, J_R = 3.9, 22.3, 1.15       # lid opening: 3.6 x 22.0 connector face + 0.15
+J_W, J_L, J_R = 4.6, 23.3, 1.15       # lid opening: 4.3 x 23.0 r1.0 first base + 0.15
+# soft collar: rises from the top surface to meet the connector's upper part (22.0 x 3.6, corner r1.0)
+C_L, C_W, C_R = 22.25, 3.85, 1.10     # collar inner outline (upper part + about 0.1)
+C_H, C_SPREAD = 0.70, 1.40            # height at the connector, distance over which it blends into the top
 USB_Y, USB_Z = -117.135, -1.78        # receptacle centre (middle of the west short side)
 USB_W, USB_H = 9.25, 3.55             # wall slot
-CB_W, CB_H, CB_D = 12.0, 5.2, 0.5     # plug-overmould counterbore
+CB_W, CB_H, CB_D = 11.0, 5.4, 1.1     # plug-overmould counterbore
+SILVER = (0.76, 0.77, 0.79)            # case colour in the CAD export (matte aluminium look)
 
 IW, IH = BW + 2 * GAP, BH + 2 * GAP
 OW, OH = IW + 2 * WALL, IH + 2 * WALL
@@ -117,8 +124,8 @@ def supports(obstacles, side, reach=1.2, width=1.8, margin=0.25):
 SNAPS = [('N', -17, 7), ('N', 17, 7), ('S', -17, 7), ('S', 17, 7), ('W', -11, 5), ('W', 11, 5), ('E', 0, 9)]
 # lid lip: straight runs only (corners stay solid); the west run is interrupted by the USB slot
 _uy = USB_Y - CY
-LIP_RUNS = [('N', -IW / 2 + 3, IW / 2 - 3), ('S', -IW / 2 + 3, IW / 2 - 3),
-            ('W', -IH / 2 + 3, _uy - 7), ('W', _uy + 7, IH / 2 - 3), ('E', -IH / 2 + 3, IH / 2 - 3)]
+LIP_RUNS = [('N', -IW / 2 + 4, IW / 2 - 4), ('S', -IW / 2 + 4, IW / 2 - 4),
+            ('W', -IH / 2 + 4, _uy - 7), ('W', _uy + 7, IH / 2 - 4), ('E', -IH / 2 + 4, IH / 2 - 4)]
 
 
 def strip(side, a, b, d0, d1, z0, z1):
@@ -143,45 +150,72 @@ def bead(side, c, length, face, depth, z, half_h):
     return s.translate((c, 0, 0) if side in 'NS' else (0, c, 0))
 
 
-def build(obstacles):
-    shell = rbox(OW, OH, Z_BOT, Z_TOP, R_OUT)
-    shell = shell.faces('<Z').edges().fillet(EDGE_BOT)
-    shell = shell.faces('>Z').edges().fillet(EDGE_TOP)
-    cavity = rbox(IW, IH, Z_FLOOR, Z_SEAM, R_IN)
+def outer_shell():
+    return rbox(OW, OH, Z_BOT, Z_TOP, R_OUT)   # only the vertical corners are rounded
 
-    bottom = shell.intersect(box(-OW, OW, -OH, OH, Z_BOT - 1, Z_SEAM)).cut(cavity)
-    lid = shell.intersect(box(-OW, OW, -OH, OH, Z_SEAM, Z_TOP + 1))
+
+def cavities():
+    """Tray under the board and the shallow recess in the lid that takes the board."""
+    return rbox(IW, IH, Z_FLOOR, Z_SEAM, R_IN), rbox(IW, IH, Z_SEAM, Z_CEIL, R_IN)
+
+
+def collar(px, py):
+    """S-curved skirt around one connector: flat where it leaves the top surface, rounded over at the connector."""
+    def profile(plane, origin, sx):          # u runs outward from the inner outline
+        us = [C_SPREAD * i / 8 for i in range(9)]
+        top = [(sx * u, C_H * (1 - (u / C_SPREAD) ** 2 * (3 - 2 * u / C_SPREAD))) for u in us]
+        w = cq.Workplane(plane, origin=origin).moveTo(0, 0).lineTo(*top[0])
+        return w.spline(top[1:], tangents=[(sx, 0), (sx, 0)], includeCurrent=True).close()
+
+    hx, hy = C_W / 2 - C_R, C_L / 2 - C_R    # corner arc centres
+    parts = []
+    for s in (1, -1):
+        # long sides (run along Y), then the short ends (run along X)
+        parts.append(profile('XZ', (s * C_W / 2, 0, 0), s).extrude(hy, both=True))
+        parts.append(profile('YZ', (0, s * C_L / 2, 0), s).extrude(hx, both=True))
+    for sx in (1, -1):
+        for sy in (1, -1):
+            quad = box(*sorted((0, sx * 9)), *sorted((0, sy * 9)), -1, 2)
+            ring = profile('XZ', (C_R, 0, 0), 1).revolve(360, (-C_R, 0, 0), (-C_R, 1, 0))
+            parts.append(ring.intersect(quad).translate((sx * hx, sy * hy, 0)))
+    c = parts[0]
+    for p in parts[1:]:
+        c = c.union(p)
+    return c.translate((px, py, Z_TOP))
+
+
+def build(obstacles):
+    shell = outer_shell()
+    tray, recess = cavities()
+    bottom = shell.intersect(box(-OW, OW, -OH, OH, Z_BOT - 1, Z_SEAM)).cut(tray)
+    lid = shell.intersect(box(-OW, OW, -OH, OH, Z_SEAM, Z_TOP + 1)).cut(recess)
 
     # lip, the recess that receives it, and the snaps
     for side, a, b in LIP_RUNS:
-        bottom = bottom.cut(strip(side, a - 0.2, b + 0.2, -0.01, LIP_T + LIP_GAP, LIP_BOT - 0.1, Z_SEAM))
+        bottom = bottom.cut(strip(side, a - 0.2, b + 0.2, -0.01, LIP_T + LIP_GAP, LIP_BOT - 0.1, Z_SEAM + 0.01))
         lid = lid.union(strip(side, a, b, 0.0, LIP_T, LIP_BOT, Z_SEAM + 0.01))
     for side, c, ln in SNAPS:
         lid = lid.union(bead(side, c, ln, LIP_T, BEAD, BEAD_Z, 0.35))
         bottom = bottom.cut(bead(side, c, ln + 0.6, LIP_T + LIP_GAP, GROOVE, BEAD_Z, 0.45))
 
-    # board supports: ledges below, hold-downs above
+    # board supports: ledges below; the lid recess holds the board down
     for _, (x0, x1, y0, y1) in supports(obstacles, 'B'):
         bottom = bottom.union(box(x0, x1, y0, y1, Z_FLOOR - 0.01, 0.0).intersect(rbox(IW, IH, Z_FLOOR - 1, 1, R_IN)))
-    for _, (x0, x1, y0, y1) in supports(obstacles, 'F'):
-        lid = lid.union(box(x0, x1, y0, y1, BT + 0.05, Z_SEAM + 0.01).intersect(rbox(IW, IH, 0, Z_TOP, R_IN)))
 
     # connector openings
-    for i, x in enumerate(J_X, 1):
+    for x in J_X:
         px, py = loc(x, J_Y)
         lid = lid.cut(rbox(J_W, J_L, 0, Z_TOP + 1, J_R, px, py))
-        digit = cq.Workplane('XY', origin=(px, -BH / 2 + 2.9, Z_TOP - 0.3)).text(str(i), 3.2, 0.5, font='Arial', combine=False)
-        lid = lid.cut(digit)
+    for x in J_X:
+        px, py = loc(x, J_Y)
+        lid = lid.union(collar(px, py)).cut(rbox(J_W, J_L, 0, Z_TOP + 0.05, J_R, px, py))   # 0.05 over the ledge
 
-    # USB-C: slot in the west wall, open upward so the board drops straight in; a lid tongue closes it
+    # USB-C: slot in the west wall, open up to the parting line so the board drops straight in
     uy = USB_Y - CY
     x_out, x_in = -OW / 2, -IW / 2
     hole = stadium_x(USB_W, USB_H, x_out - 1, x_in + 0.6, uy, USB_Z)
-    top_of_hole = USB_Z + USB_H / 2
-    notch = box(x_out - 1, x_in + 0.01, uy - USB_W / 2, uy + USB_W / 2, USB_Z, Z_SEAM)
+    notch = box(x_out - 1, x_in + 0.01, uy - USB_W / 2, uy + USB_W / 2, USB_Z, Z_SEAM + 0.01)
     bottom = bottom.cut(hole).cut(notch)
-    tongue = box(x_out, x_in, uy - USB_W / 2 + 0.1, uy + USB_W / 2 - 0.1, top_of_hole, Z_SEAM + 0.01)
-    lid = lid.union(tongue.intersect(shell))
     cbore = stadium_x(CB_W, CB_H, x_out - 1, x_out + CB_D, uy, USB_Z)
     bottom = bottom.cut(cbore)
     lid = lid.cut(cbore)
@@ -212,13 +246,13 @@ def main():
 
     def assembly(name, lift_lid=0.0, drop_bottom=0.0):
         a = cq.Assembly(name=name)
-        a.add(bottom, name='Case_bottom', color=cq.Color(0.16, 0.17, 0.19), loc=cq.Location((0, 0, -drop_bottom)))
+        a.add(bottom, name='Case_bottom', color=cq.Color(*SILVER), loc=cq.Location((0, 0, -drop_bottom)))
         pcb = cq.Assembly(name='Board')
         for k, v in groups.items():
             if v:
                 pcb.add(cq.Workplane().add(cq.Compound.makeCompound(v)), name=k, color=cq.Color(*colours[k]))
         a.add(pcb)
-        a.add(lid, name='Case_lid', color=cq.Color(0.35, 0.37, 0.4), loc=cq.Location((0, 0, lift_lid)))
+        a.add(lid, name='Case_lid', color=cq.Color(*SILVER), loc=cq.Location((0, 0, lift_lid)))
         return a
 
     assembly('tisehub_assembled').export(os.path.join(OUT, 'tisehub_assembled.step'))
@@ -245,7 +279,11 @@ def main():
                 hit += i.Volume()
         print('   interference with board: %.3f mm3, min clearance %.3f' % (hit, v.distance(comp)))
     print('lid/bottom interference: %.3f mm3' % bottom.val().intersect(lid.val()).Volume())
-    print('supports below:', len(supports(obstacles, 'B')), 'hold-downs above:', len(supports(obstacles, 'F')))
+    outer = outer_shell().val().Shells()[0]
+    for n, c in zip(('tray', 'lid recess'), cavities()):
+        print('thinnest wall around %s: %.2f' % (n, outer.distance(c.val())))
+    print('connector stands %.2f above the top surface (contacts %.2f); collar covers %.2f of it' % (BT + 2.7 - Z_TOP, BT + 3.5 - Z_TOP, C_H))
+    print('supports below:', len(supports(obstacles, 'B')))
 
 
 if __name__ == '__main__':
