@@ -1,13 +1,15 @@
-# tisehub — working context (for resuming a Claude Code session)
+# tisehub — working context, branch `case`
 
 Last updated: 2026-12-01. Read this first when picking the project up again.
+This branch is for the enclosure work. It started from `main` / `rev2` at `da6e5a9`.
+Keep this file up to date with what happens on this branch.
 
 ## What this is
 4-port USB 2.0 hub board (KiCad 10.0.3). An upstream USB-C receptacle (J1) feeds a USB2514B hub (U1). U3 (USBLC6-2SC6) is the ESD protection on the upstream pair.
 The four downstream ports are 4-pin magnetic pogo connectors, RM1092 (J2–J5, MPN RM-1092-A04-11).
 The board is 59.89 × 34.27 mm, with its origin at (100,100).
 
-## Current board (re-layout of 2026-12-01, branch `rev2`)
+## Current board (re-layout of 2026-12-01)
 - J1 (USB-C, GCT USB4105-GF-A): bottom side, centre of the left short side, (102.55, 117.135), rot 90, 1.15 mm overhang.
 - J2-J5: top side (the only top-side parts), x = 110.4 / 125.0 / 139.6 / 154.2 (pitch 14.6, was 15), y 117.12.
 - C27-C30 (150 uF T520V157M010ATE025): **bottom** side, x = 114.2 / 128.8 / 143.4 / 156.7, y 106.4 (C30: 107.4).
@@ -25,9 +27,25 @@ The board is 59.89 × 34.27 mm, with its origin at (100,100).
 - 9 vias in the hub exposed pad: specify filled/capped, or accept tented.
 - 5 x trace width spacing between pairs not systematically checked. No signal or hardware test.
 
-## Case: NOT regenerated for this board (user asked to wait)
-- `enclosure/out/` still matches the old board (USB on the bottom edge, caps on top): do not print it for this board.
-- `enclosure/case.py` is already edited for the new layout (west-wall USB opening, new connector x, no capacitor pockets) but **has never been run**. When asked: `python enclosure/case.py` and read its interference output.
+## Case (the work of this branch)
+State: **not regenerated for the current board** (the user asked to wait during the re-layout).
+- `enclosure/case.py` is the source. `enclosure/out/` is not tracked by git; any files there match the old board
+  (USB on the bottom edge, caps on top): do not print them.
+- `case.py` is already edited for the new layout but **has never been run**. Run `python enclosure/case.py`
+  (needs cadquery and KiCad 10) and read the interference / clearance output.
+
+What the script is set to (values from the code, not yet verified):
+- Snap-fit base and lid, outer 63.5 x 37.9 x 9.0 mm. Z = 0 at the board bottom face, +Z = connector side.
+- Floor at -3.60 (USB-C reaches -3.4), parting line 3.30, outer top 4.40, connector face 4.30.
+- J2-J5 lid openings at x = 110.4 / 125.0 / 139.6 / 154.2, digits 1-4 engraved.
+- USB-C slot and plug counterbore in the **west (short) wall**, closed by a tongue on the lid.
+- Snaps: two each on the long walls (x +/-17) and the west wall (+/-11), one on the east wall.
+- C27-C30 are now on the board bottom (2 mm tall), so the lid pockets for them were removed.
+- Board supports are placed automatically at component-free spots.
+- Thin sections (0.75 mm lip): intended for MJF/SLS or SLA, not coarse FDM.
+
+Still unverified: interference with the new board, a printed fit, the mating magnetic plug against the lid
+(connector pitch changed from 15 to 14.6 mm).
 
 ## Layout pipeline (`tools/layout/`)
 `run_all.sh` rebuilds in `tools/layout/work/` (gitignored) from `base3.kicad_pcb`; it never touches the real board.
@@ -43,10 +61,11 @@ Steps: `place.py` -> `set_rules.py` -> `route_fixed.py` (+ `bumps.json`) -> `pre
 - Use KiCad's bundled Python: `"/c/Program Files/KiCad/10.0/bin/python.exe" -I script.py ...`. SWIG: keep removed items referenced in a list.
 
 ## Git / push
-- Remote: `https://SneilBit@github.com/SneilBit/tiseHub.git`, branch `main`.
-- The repo-local git identity is already set (`git config user.name/user.email` in this repo).
-  - Do not change the global git identity.
-- Pushed to GitHub on 2026-12-01; `main` tracks `origin/main`. Push as **SneilBit**: if a push gets a 403, Git Credential Manager has a different account cached.
+- Remote: `origin` = github.com/SneilBit/tisehub.git (GitHub reports it moved to `SneilBit/tiseHub`).
+- `main` and `rev2` are pushed, both at `da6e5a9`. `case` is local only.
+- No repo-local git identity is set; recent commits are authored as `SensioEmbedded`, older ones as `Snehal J`.
+  Do not change the global git identity.
+- Commit or push only when asked.
 
 ## Open items
 - Fab not chosen yet: confirm impedance, finish and via-in-pad with them.
