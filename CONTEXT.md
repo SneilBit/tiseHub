@@ -116,14 +116,22 @@ The committed schematic has been re-saved by KiCad and edited since `gen.py` wro
 - Bus-powered hub: check port current limits (MIC2099 resistors) against what the host can supply.
 - If KiCad says the project is already open after a crash, check no KiCad is running, then delete the `~*.lck` files.
 
-## Re-route 2 (2026-12-02, branch `case`, NOT applied to the real board yet)
+## Re-route 2 (2026-12-02/03, branch `case`, applied to the real board; hand-finished)
 User asked: In1 and In2 both GND; ground pads just via down; no traces between the pads of one component; one width per
 trace; route the USB pairs as differential pairs and length match. Pipeline: `tools/layout/run2.sh` (starts from the committed
 placement, builds in `tools/layout/work2*/`, gitignored), then `final2.sh <dir>` (cleanup + grid router `astar2.py`) and `matchup.py`.
 New scripts: `route_fixed2.py`, `prep2.py` (GND planes, pad-gap keep-outs via `gaps.py`), `gndvia.py` (via + stub beside every
-ground pad), `finish2.py`, `polish2.py` (polish.py aware of keep-outs), `fixgaps.py`, `cleanup2.py`, `astar2.py`, `matchup.py`.
-Best result: `tools/layout/work2f/tisehub.kicad_pcb` (edge keep-out K=0.50). DRC: 2 unconnected (hub pin 24 CFG_SEL0 -> R6,
-hub pin 20 PRTPWR4 -> R22: boxed in by neighbouring pins), 1 dangling PRTPWR2 stub; no other violations. Pair skew: DN <= 0.03 mm,
-upstream 0.00 mm (all layers). Exceptions: ESD parts U3-U7 are exempt from the no-track-between-pads rule (their pass-through nets
-need it; DM/DP cannot reach pads 1/3 from outside without crossing); +5V and VBUS keep necks at pads (3 widths).
-Power (+3V3/+5V/VBUS) is now tracks on the outer layers, plus VBUS pours beside J1. Real board and `fab/` untouched.
+ground pad), `finish2.py`, `polish2.py` (polish.py aware of keep-outs), `fixgaps.py`, `cleanup2.py`, `astar2.py`, `matchup.py`,
+`moves2.py` (small component moves applied first: C10 +0.3 mm south, R4 -0.3 mm west, to open the hub's south-pin escapes).
+Locked escapes in `route_fixed2.py` for RESET_N, SDA_NR1, CFG_SEL0, PRTPWR4 (pins 26/22/24/20). Run variant g = `VARIANT=g bash run2.sh`
+then `final2.sh work2g`: left only /OCS4 (pin 21 -> R17) open. A staggered-via rework for pins 20/21/22 does not fit at 0.2 mm
+clearance (via-via 0.8 mm; +3V3 track and C10 pads box it in), so /OCS4 was routed by hand in KiCad, and C10 moved by hand to x=130.5.
+Committed board = that hand-finished `work2g` board. DRC: 0 unconnected, 0 parity issues; 4 errors, all from R4 (now x=127.5):
+0.056 mm clearance R4.1 to C11.2, C11/R4 courtyard overlap, two /VBUS_DET tracks inside a pad-gap keep-out zone (stale rule area,
+router hint only; may be deleted). R4 has no x position that clears both C11 and C10 (moved east it overlaps C10's courtyard): move R4
+elsewhere or shift C10/C11. Stale /PRTPWR2 stub removed. Pair skew: DN <= 0.03 mm, upstream 0.00 mm (all layers); hand edits may
+have changed this, recheck. Exceptions: ESD parts U3-U7 are exempt from the no-track-between-pads rule (their pass-through nets need
+it; DM/DP cannot reach pads 1/3 from outside without crossing); +5V and VBUS keep necks at pads (3 widths).
+Power (+3V3/+5V/VBUS) is tracks on the outer layers, plus VBUS pours beside J1.
+`fab/` and the enclosure were NOT regenerated for this board: redo both (and re-run `enclosure/case.py`, C10/R4 sit near the south
+support) after the R4 errors are cleared. Backup of the board before this change: `tisehub.kicad_pcb.before-reroute2.bak` (ignored; also in git history).
