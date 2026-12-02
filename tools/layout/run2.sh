@@ -11,6 +11,7 @@ cp -r "$R/tisehub.kicad_pro" "$R/tisehub.kicad_sch" "$R/tisehub.kicad_sym" "$R/f
       "$R/tisehub.pretty" "$R/3d" "$R/tisehub.kicad_dru" "$W/"
 cp "$R/tisehub.kicad_pcb" "$W/tisehub.kicad_pcb"
 cd "$W"
+"$PY" -I "$L/moves2.py" tisehub.kicad_pcb 2>&1 | { grep -v -E "swig|image handler" || true; }
 "$PY" -I "$L/route_fixed2.py" tisehub.kicad_pcb 2>&1 | { grep -v -E "swig|image handler" || true; }
 "$PY" -I "$L/gndvia.py" tisehub.kicad_pcb 2>&1 | { grep -v -E "swig|image handler" || true; }
 cp tisehub.kicad_pcb fixed.kicad_pcb
