@@ -18,3 +18,7 @@ tools/layout/work/
 
 # generated case exports (python enclosure/case.py)
 enclosure/out/
+tools/layout/work2/
+tools/layout/work2*/
+tools/layout/run2*.log
+*.bak

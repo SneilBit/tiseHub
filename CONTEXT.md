@@ -115,3 +115,15 @@ The committed schematic has been re-saved by KiCad and edited since `gen.py` wro
 - Fab not chosen yet: confirm impedance, finish and via-in-pad with them.
 - Bus-powered hub: check port current limits (MIC2099 resistors) against what the host can supply.
 - If KiCad says the project is already open after a crash, check no KiCad is running, then delete the `~*.lck` files.
+
+## Re-route 2 (2026-12-02, branch `case`, NOT applied to the real board yet)
+User asked: In1 and In2 both GND; ground pads just via down; no traces between the pads of one component; one width per
+trace; route the USB pairs as differential pairs and length match. Pipeline: `tools/layout/run2.sh` (starts from the committed
+placement, builds in `tools/layout/work2*/`, gitignored), then `final2.sh <dir>` (cleanup + grid router `astar2.py`) and `matchup.py`.
+New scripts: `route_fixed2.py`, `prep2.py` (GND planes, pad-gap keep-outs via `gaps.py`), `gndvia.py` (via + stub beside every
+ground pad), `finish2.py`, `polish2.py` (polish.py aware of keep-outs), `fixgaps.py`, `cleanup2.py`, `astar2.py`, `matchup.py`.
+Best result: `tools/layout/work2f/tisehub.kicad_pcb` (edge keep-out K=0.50). DRC: 2 unconnected (hub pin 24 CFG_SEL0 -> R6,
+hub pin 20 PRTPWR4 -> R22: boxed in by neighbouring pins), 1 dangling PRTPWR2 stub; no other violations. Pair skew: DN <= 0.03 mm,
+upstream 0.00 mm (all layers). Exceptions: ESD parts U3-U7 are exempt from the no-track-between-pads rule (their pass-through nets
+need it; DM/DP cannot reach pads 1/3 from outside without crossing); +5V and VBUS keep necks at pads (3 widths).
+Power (+3V3/+5V/VBUS) is now tracks on the outer layers, plus VBUS pours beside J1. Real board and `fab/` untouched.
