@@ -135,3 +135,35 @@ it; DM/DP cannot reach pads 1/3 from outside without crossing); +5V and VBUS kee
 Power (+3V3/+5V/VBUS) is tracks on the outer layers, plus VBUS pours beside J1.
 `fab/` and the enclosure were NOT regenerated for this board: redo both (and re-run `enclosure/case.py`, C10/R4 sit near the south
 support) after the R4 errors are cleared. Backup of the board before this change: `tisehub.kicad_pcb.before-reroute2.bak` (ignored; also in git history).
+
+## Hand clean-up and length match (2026-12-03, branch `case`)
+User hand-edited the routing (stubs, sharp turns, 90 degree joins replaced by Y branches). Then, by script on the board:
+removed dangling/duplicate/overlapping segments, removed the meander on USB_DM (U3-U1) and added two on USB_DP.
+Upstream skew, pad to pad (DP - DM): J1-U3 +0.02 mm (A6/A7) and +2.13 mm (B6/B7); U3-U1 -1.08 mm; so end to end
+-1.06 mm (A) and +1.06 mm (B). Only a change to the J1 B6/B7 branches can reduce both. DN pairs <= 0.03 mm.
+The earlier "upstream 0.00 mm" summed all track per net, branches included, and was wrong as a path length.
+DRC (all track errors): 0 unconnected, 0 parity; errors left: 4 around R4 (above) and CFG_SEL0 on F.Cu too close to
+OCS3 (0.131 mm) and to an OCS2 via (0.127 mm), limit 0.15, from the hand edit. 4 library warnings (J2-J5, CLI only).
+Left as is: 2 square corners (5VP1, 5VP3), 3 acute-angle branches (5VPF4, +3V3 x2), 8 width steps on +5V/5VP*.
+`fab/` and the enclosure still not regenerated. Board before the script: `tisehub.kicad_pcb.before-lengthmatch.bak`.
+
+## DRC errors cleared (2026-12-04, branch `case`)
+R4 moved to (122.2, 133.0) rot 180, below R3, with new VBUS_DET track from R3.2 and its own ground via at (120.5, 132.125);
+the stale pad-gap rule area and old R4 tracks are gone (the old ground via at 128.3, 131.9 stays as a plane via).
+CFG_SEL0 (F.Cu) moved to y=129.59 and OCS3 to y=129.95. DRC with schematic parity, all track errors: 0 violations,
+0 unconnected, 0 parity. Replaces the DRC state in the two sections above. `fab/` and the enclosure (supports
+move with R4) still need regenerating. Board before this change: `tisehub.kicad_pcb.before-r4fix.bak`.
+
+## Final hand tidy-up (2026-12-04, branch `case`; current board state)
+User fixed the 5VP1 and 5VP3 slivers, made the 5VPF4 split a Y from one point, and rerouted +3V3 around (133, 125.65)
+and near C8. DRC with schematic parity, all track errors: 0 violations, 0 unconnected, 0 parity. `route_check.py`: no
+stubs or duplicates. USB pair lengths are as in the 2026-12-03 section. Still listed by the script, accepted for now:
+8 necks (0.5 to 0.2 mm) at U8-U11 pins 1 and 6 (0.2 mm carries about 0.7 A at 10 C rise, 1 A needs 0.30 mm; widening to
+0.25 mm not tried), a 45 degree tap on +3V3 at (142.075, 131.5), and 3 track ends on the middle of another track
+(5VPF3, +3V3 x2; connected). Replaces the "Left as is" list above. `fab/` and the enclosure are still not regenerated.
+
+## PCB design skill
+A copy of the `pcb-design` Claude Code skill is in `.claude/skills/pcb-design/` (loaded automatically in this repo).
+`references/routing-style.md` records the routing style learned from the user's edits;
+`scripts/route_check.py` finds stubs, duplicates, sharp joins and width steps that DRC does not report.
+The copy was taken on 2026-12-04; the user-level copy in `~/.claude/skills/` does not sync with it automatically.
