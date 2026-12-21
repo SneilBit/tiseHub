@@ -5,12 +5,250 @@
 	(uuid "8d36e6bb-2304-5eb4-b894-001fda1e1403")
 	(paper "A2")
 	(title_block
-		(title "4-Port USB 2.0 Hub - USB2514B, bus-powered")
+		(title "4-Port USB 2.0 Hub - USB2514B, externally powered")
 		(date "2026-11-30")
 		(rev "B")
 		(comment 1 "Converted from CircuitMaker tisehub Sheet1 with review fixes applied")
 	)
 	(lib_symbols
+		(symbol "Connector:Barrel_Jack_Switch"
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 5.334 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Barrel_Jack_Switch"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 1.27 -1.016 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 1.27 -1.016 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "DC Barrel Jack with an internal switch"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "DC power barrel jack connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "BarrelJack*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Barrel_Jack_Switch_0_1"
+				(rectangle
+					(start -5.08 3.81)
+					(end 5.08 -3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy -3.81 -2.54) (xy -2.54 -2.54) (xy -1.27 -1.27) (xy 0 -2.54) (xy 2.54 -2.54) (xy 5.08 -2.54)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -3.302 1.905)
+					(mid -3.9343 2.54)
+					(end -3.302 3.175)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -3.302 1.905)
+					(mid -3.9343 2.54)
+					(end -3.302 3.175)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -2.286) (xy 1.905 -1.651)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 3.683 3.175)
+					(end -3.302 1.905)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 5.08 2.54) (xy 3.81 2.54)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 5.08 0) (xy 1.27 0) (xy 1.27 -2.286) (xy 0.635 -1.651)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Barrel_Jack_Switch_1_1"
+				(pin passive line
+					(at 7.62 2.54 180)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 -2.54 180)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Connector:USB_C_Receptacle_USB2.0_16P"
 			(pin_names
 				(offset 1.016)
@@ -4241,7 +4479,7 @@
 		)
 		(uuid "1d9600b2-b2f6-5c8d-ad94-dbe49131d6e4")
 	)
-	(text "Straps (sampled at RESET_N release):\nCFG_SEL[1:0] = 10 -> default config, bus-powered\nNON_REM[1:0] = 00 -> all ports removable\nPRTPWR/OCS: active-high enables, active-low OC"
+	(text "Straps (sampled at RESET_N release):\nCFG_SEL[1:0] = 00 -> default config, self-powered\nNON_REM[1:0] = 00 -> all ports removable\nPRTPWR/OCS: active-high enables, active-low OC"
 		(exclude_from_sim no)
 		(at 25.4 264.16 0)
 		(effects
@@ -4252,7 +4490,7 @@
 		)
 		(uuid "319d540a-b2e4-5d77-8482-383030cd4c67")
 	)
-	(text "USB2514B HUB CONTROLLER (bus-powered, 4 ports)"
+	(text "USB2514B HUB CONTROLLER (self-powered, 4 ports)"
 		(exclude_from_sim no)
 		(at 25.4 116.84 0)
 		(effects
@@ -4263,7 +4501,7 @@
 		)
 		(uuid "408d4e3e-3baa-5d08-8597-3e9f3a533dce")
 	)
-	(text "Total upstream VBUS capacitance ~9.8uF\n(C3 + C1 + C4 + C19/C21/C23/C25) - stays under\nthe 10uF USB inrush limit."
+	(text "Host VBUS is only sensed (VBUS_DET, R3/R4). C3 is its only capacitor.\nC1 and C4 are 5V_Filt decoupling next to U2."
 		(exclude_from_sim no)
 		(at 119.38 72.39 0)
 		(effects
@@ -4296,7 +4534,7 @@
 		)
 		(uuid "8d540ec9-0f7d-586e-aa03-3d30ffe16cb4")
 	)
-	(text "UPSTREAM USB-C + 5V INPUT"
+	(text "UPSTREAM USB-C (DATA + VBUS DETECT)"
 		(exclude_from_sim no)
 		(at 25.4 22.86 0)
 		(effects
@@ -4329,7 +4567,7 @@
 		)
 		(uuid "b75934d5-29b5-5b89-bc7c-2eab30237253")
 	)
-	(text "ILIMIT 300R 1% -> 0.53-0.88A per port (0.7A typ).  FAULT/ pulled to 3V3 (hub I/O max 3.6V), not 5V.\nBus-powered hub: the upstream supplies ~500mA total; heavy loads on several ports will overload it.\nVBUS_DET divider taken from upstream VBUS (before L1) per datasheet pin description."
+	(text "ILIMIT 300R 1% -> 0.53-0.88A per port (0.7A typ).  FAULT/ pulled to 3V3 (hub I/O max 3.6V), not 5V.\nSelf-powered hub: the ports are fed from the barrel jack (5V_Filt), not from the host.\nVBUS_DET divider taken from upstream VBUS per datasheet pin description."
 		(exclude_from_sim no)
 		(at 279.4 393.7 0)
 		(effects
@@ -5623,16 +5861,6 @@
 	)
 	(wire
 		(pts
-			(xy 142.24 48.26) (xy 142.24 45.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7531a1f5-5a93-50bf-9fe2-b36e03dfc8bb")
-	)
-	(wire
-		(pts
 			(xy 127 46.99) (xy 127 44.45)
 		)
 		(stroke
@@ -5990,16 +6218,6 @@
 			(type default)
 		)
 		(uuid "98d87829-fc34-5dc5-9055-0478ef0816b5")
-	)
-	(wire
-		(pts
-			(xy 142.24 53.34) (xy 142.24 55.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "99eaebc4-f558-5031-aa45-01302730b7a9")
 	)
 	(wire
 		(pts
@@ -8384,7 +8602,7 @@
 				)
 			)
 		)
-		(property "Value" "+5V"
+		(property "Value" "5V_Filt"
 			(at 287.02 323.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8673,7 +8891,7 @@
 				)
 			)
 		)
-		(property "Value" "+5V"
+		(property "Value" "5V_Filt"
 			(at 208.28 46.99 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9860,7 +10078,7 @@
 	)
 	(symbol
 		(lib_id "Device:FerriteBead_Small")
-		(at 142.24 50.8 0)
+		(at 360.68 50.8 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9870,29 +10088,27 @@
 		(dnp no)
 		(uuid "1e528d09-9163-577d-934b-abc236c111a8")
 		(property "Reference" "L1"
-			(at 146.05 49.53 0)
+			(at 360.68 45.72 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Value" "26R 6A"
-			(at 146.05 52.07 0)
+		(property "Value" "120R 3A"
+			(at 360.68 48.26 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Inductor_SMD:L_0603_1608Metric"
-			(at 142.24 50.8 0)
+			(at 360.68 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9903,7 +10119,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 142.24 50.8 0)
+			(at 360.68 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9914,7 +10130,7 @@
 			)
 		)
 		(property "Description" "Ferrite bead, small symbol"
-			(at 142.24 50.8 0)
+			(at 360.68 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9924,8 +10140,8 @@
 				)
 			)
 		)
-		(property "MPN" "BLM18KG260TH1D"
-			(at 142.24 50.8 0)
+		(property "MPN" "BLM18KG121TN1D"
+			(at 360.68 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9935,8 +10151,8 @@
 				)
 			)
 		)
-		(property "Spec" "26R@100MHz, 6A, 7mOhm (carries all 4 ports)"
-			(at 142.24 50.8 0)
+		(property "Spec" "120R@100MHz, 3A, 25mOhm (5V input pi filter)"
+			(at 360.68 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9947,7 +10163,7 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
-			(at 142.24 50.8 0)
+			(at 360.68 50.8 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12036,83 +12252,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+5V")
-		(at 142.24 55.88 180)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "3a8ce0d2-4454-5406-aeef-fb073f6e16b5")
-		(property "Reference" "#PWR011"
-			(at 146.05 54.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+5V"
-			(at 142.24 60.96 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 142.24 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 142.24 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+5V\""
-			(at 142.24 55.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b4db8712-4367-50b9-a9a3-0f786b88ff52")
-		)
-		(instances
-			(project "tisehub"
-				(path "/8d36e6bb-2304-5eb4-b894-001fda1e1403"
-					(reference "#PWR011")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R")
 		(at 332.74 198.12 0)
 		(unit 1)
@@ -12768,7 +12907,7 @@
 				)
 			)
 		)
-		(property "Value" "+5V"
+		(property "Value" "5V_Filt"
 			(at 287.02 196.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13314,7 +13453,7 @@
 				)
 			)
 		)
-		(property "Value" "+5V"
+		(property "Value" "5V_Filt"
 			(at 287.02 133.35 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13545,7 +13684,7 @@
 				)
 			)
 		)
-		(property "Value" "+5V"
+		(property "Value" "5V_Filt"
 			(at 167.64 97.79 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13763,7 +13902,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "56d8e743-29cb-5438-a68c-bb5079a86e00")
 		(property "Reference" "R7"
 			(at 49.53 232.41 0)
@@ -13776,7 +13915,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "10k DNP"
 			(at 49.53 234.95 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14924,7 +15063,7 @@
 				)
 			)
 		)
-		(property "Value" "+5V"
+		(property "Value" "5V_Filt"
 			(at 157.48 39.37 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16487,7 +16626,7 @@
 				)
 			)
 		)
-		(property "Value" "+5V"
+		(property "Value" "5V_Filt"
 			(at 271.78 128.27 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17023,7 +17162,7 @@
 				)
 			)
 		)
-		(property "Value" "+5V"
+		(property "Value" "5V_Filt"
 			(at 271.78 255.27 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18288,7 +18427,7 @@
 				)
 			)
 		)
-		(property "Value" "+5V"
+		(property "Value" "5V_Filt"
 			(at 287.02 260.35 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19628,7 +19767,7 @@
 				)
 			)
 		)
-		(property "Value" "+5V"
+		(property "Value" "5V_Filt"
 			(at 101.6 73.66 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21333,83 +21472,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:VBUS")
-		(at 142.24 45.72 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "dcad214c-2916-5ad3-bd73-3de9e73808c2")
-		(property "Reference" "#PWR010"
-			(at 146.05 44.45 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "VBUS"
-			(at 142.24 40.64 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 142.24 45.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 142.24 45.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"VBUS\""
-			(at 142.24 45.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b3158ce4-9742-5926-964c-b33a1bb41279")
-		)
-		(instances
-			(project "tisehub"
-				(path "/8d36e6bb-2304-5eb4-b894-001fda1e1403"
-					(reference "#PWR010")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R")
 		(at 345.44 330.2 0)
 		(unit 1)
@@ -21659,7 +21721,7 @@
 				)
 			)
 		)
-		(property "Value" "+5V"
+		(property "Value" "5V_Filt"
 			(at 170.18 39.37 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21967,7 +22029,7 @@
 				)
 			)
 		)
-		(property "Value" "+5V"
+		(property "Value" "5V_Filt"
 			(at 271.78 318.77 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22889,7 +22951,7 @@
 				)
 			)
 		)
-		(property "Value" "+5V"
+		(property "Value" "5V_Filt"
 			(at 271.78 191.77 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24120,7 +24182,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "ef9162ac-f409-56a0-980c-e3d4f2dbced5")
 		(property "Reference" "R10"
 			(at 19.05 232.41 0)
@@ -24131,7 +24193,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100k DNP"
+		(property "Value" "100k"
 			(at 19.05 234.95 0)
 			(effects
 				(font
@@ -24306,7 +24368,7 @@
 			)
 		)
 	)
-	(text "R10 DNP. Self-powered: remove R7, fit R10."
+	(text "R7 DNP, R10 fitted = self-powered. For bus-powered: fit R7, remove R10."
 		(exclude_from_sim no)
 		(at 12.7 281.94 0)
 		(effects
@@ -24316,6 +24378,799 @@
 			(justify left bottom)
 		)
 		(uuid "3fae579b-e7b3-5524-8eee-b1f7af51ea3f")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 350.52 54.61 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f91499f1-4e98-46d5-b225-67a421c663d4")
+		(property "Reference" "C31"
+			(at 353.06 53.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "2.2uF"
+			(at 353.06 55.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 350.52 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 350.52 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 350.52 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "16V X5R"
+			(at 350.52 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL10A225KA8NNNC"
+			(at 350.52 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 350.52 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ab4087d1-580e-4f6b-ab22-35b698b52470")
+		)
+		(pin "2"
+			(uuid "ecc1be77-ac5f-4414-b759-b2e1772aa40a")
+		)
+		(instances
+			(project "tisehub"
+				(path "/8d36e6bb-2304-5eb4-b894-001fda1e1403"
+					(reference "C31")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 370.84 54.61 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7dbd9129-7091-44f9-91e9-b16f8f2eda84")
+		(property "Reference" "C32"
+			(at 373.38 53.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "2.2uF"
+			(at 373.38 55.88 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 370.84 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 370.84 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 370.84 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "16V X5R"
+			(at 370.84 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "CL10A225KA8NNNC"
+			(at 370.84 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 370.84 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "eb12ef77-9a32-44a1-acbe-680553fc0721")
+		)
+		(pin "2"
+			(uuid "81f27d60-3932-4aeb-8360-f5bef72ea3ea")
+		)
+		(instances
+			(project "tisehub"
+				(path "/8d36e6bb-2304-5eb4-b894-001fda1e1403"
+					(reference "C32")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:Barrel_Jack_Switch")
+		(at 330.2 53.34 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3e8f9a70-889c-4c51-9cb2-02697bd9a26c")
+		(property "Reference" "J6"
+			(at 330.2 46.99 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				
+			)
+		)
+		(property "Value" "PJ-102AH"
+			(at 330.2 60.96 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				
+			)
+		)
+		(property "Footprint" "Connector_BarrelJack:BarrelJack_CUI_PJ-102AH_Horizontal"
+			(at 330.2 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 330.2 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "DC barrel jack, 5.5 x 2.1 mm, centre positive"
+			(at 330.2 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Spec" "5 V only, 2 A or more, centre positive"
+			(at 330.2 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "PJ-102AH"
+			(at 330.2 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "CUI Devices"
+			(at 330.2 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b9c9a580-557b-4ee5-8150-0077df62e269")
+		)
+		(pin "2"
+			(uuid "68527c7c-19c3-4089-abf2-f58e0892b5b7")
+		)
+		(pin "3"
+			(uuid "0cb5131b-dae3-48ce-be8d-74e86dd61f2b")
+		)
+		(instances
+			(project "tisehub"
+				(path "/8d36e6bb-2304-5eb4-b894-001fda1e1403"
+					(reference "J6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 340.36 58.42 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "501193f2-5585-4473-83a3-b4bc97d50e36")
+		(property "Reference" "#PWR103"
+			(at 344.17 57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 340.36 63.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 340.36 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 340.36 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 340.36 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a08c644b-9131-4f3c-938f-8659f85ded5f")
+		)
+		(instances
+			(project "tisehub"
+				(path "/8d36e6bb-2304-5eb4-b894-001fda1e1403"
+					(reference "#PWR103")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 350.52 58.42 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "66b2a0f6-7008-4ec0-b0cb-26532122afac")
+		(property "Reference" "#PWR104"
+			(at 354.33 57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 350.52 63.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 350.52 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 350.52 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 350.52 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7f2609d0-2d74-42a9-ad14-3c81f3e81b4f")
+		)
+		(instances
+			(project "tisehub"
+				(path "/8d36e6bb-2304-5eb4-b894-001fda1e1403"
+					(reference "#PWR104")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 370.84 58.42 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2aac8a43-3408-47b4-aa42-ed621606246c")
+		(property "Reference" "#PWR105"
+			(at 374.65 57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 370.84 63.5 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 370.84 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 370.84 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 370.84 58.42 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3aa99808-22cb-48a8-9909-09a45e57ac17")
+		)
+		(instances
+			(project "tisehub"
+				(path "/8d36e6bb-2304-5eb4-b894-001fda1e1403"
+					(reference "#PWR105")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+5V")
+		(at 375.92 46.99 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0346d700-a060-4921-ae25-e35f3c30d19d")
+		(property "Reference" "#PWR106"
+			(at 379.73 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "5V_Filt"
+			(at 375.92 43.18 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 375.92 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 375.92 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+5V\""
+			(at 375.92 46.99 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e57ffc86-6865-4c22-98ae-281893e4fcb7")
+		)
+		(instances
+			(project "tisehub"
+				(path "/8d36e6bb-2304-5eb4-b894-001fda1e1403"
+					(reference "#PWR106")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 337.82 53.34) (xy 340.36 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "828b8576-883f-41b9-a351-c7e1ad9d0974")
+	)
+	(wire
+		(pts
+			(xy 337.82 55.88) (xy 340.36 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "006da695-102a-4956-a321-ee821f20618a")
+	)
+	(wire
+		(pts
+			(xy 340.36 53.34) (xy 340.36 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ddb4967b-1351-4267-86a4-1c56481f8d3a")
+	)
+	(wire
+		(pts
+			(xy 340.36 55.88) (xy 340.36 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "675cf022-2b1f-44e5-bba1-737eb90b2f52")
+	)
+	(junction
+		(at 340.36 55.88)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ac20a229-6c24-4b6d-946e-c0890bae964d")
+	)
+	(wire
+		(pts
+			(xy 337.82 50.8) (xy 350.52 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dfa08f26-c86e-4850-ad4d-5a0777709eab")
+	)
+	(wire
+		(pts
+			(xy 350.52 50.8) (xy 358.14 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cac62daa-13dd-4991-9821-a1353a169135")
+	)
+	(junction
+		(at 350.52 50.8)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "65802316-45b5-4a4c-bd78-93b8bdf605c3")
+	)
+	(wire
+		(pts
+			(xy 363.22 50.8) (xy 370.84 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "651278f2-69e4-4e3a-8be4-ff3887b77177")
+	)
+	(wire
+		(pts
+			(xy 370.84 50.8) (xy 375.92 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "22b00d91-377e-4f17-8edf-26f523b7cd4f")
+	)
+	(junction
+		(at 370.84 50.8)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "78aaf0f9-30c0-48e4-a56b-42496d4dc37a")
+	)
+	(wire
+		(pts
+			(xy 375.92 50.8) (xy 375.92 46.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7afc174e-4f6c-4864-894d-7f66868147ef")
+	)
+	(label "DC_IN"
+		(at 340.36 50.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "be504e7c-f1c7-40f6-9a93-d5a0018f6607")
+	)
+	(text "5V DC JACK INPUT + PI FILTER"
+		(exclude_from_sim no)
+		(at 320.04 22.86 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+			)
+			(justify left bottom)
+		)
+		(uuid "005f8c8b-e695-4015-a723-03e829aeb065")
+	)
+	(text "5 V regulated adapter only, 2 A or more, centre positive.\nNo over-voltage or reverse-polarity protection.\nC31 - L1 - C32 pi filter; 5V_Filt feeds U2 and the port switches U8-U11."
+		(exclude_from_sim no)
+		(at 320.04 73.66 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a68012ab-6076-412d-bbaf-c88070b39b0d")
 	)
 	(sheet_instances
 		(path "/"

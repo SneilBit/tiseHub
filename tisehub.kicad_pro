@@ -647,7 +647,11 @@
       },
       {
         "netclass": "P5V",
-        "pattern": "+5V"
+        "pattern": "5V_Filt"
+      },
+      {
+        "netclass": "P5V",
+        "pattern": "/DC_IN"
       },
       {
         "netclass": "PORT",

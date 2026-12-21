@@ -167,6 +167,21 @@ On /PRTPWR3 (B.Cu) the small 45 degree jog moved from the top to the bottom of t
 pour was refilled. Same end points, width and length. DRC with schematic parity, all track errors: 0 violations,
 0 unconnected, 0 parity. Branch `extSup` (external supply work, DC barrel jack) starts from the commit with this note.
 
+## External 5 V supply (2026-12-22, branch `extSup`; current board on this branch)
+User's spec: DC barrel jack -> pi filter (2.2 uF, 120R 3A ferrite, 2.2 uF) -> `5V_Filt`, which feeds U2 and U8-U11.
+Host VBUS is used for VBUS_DET only. This replaces the bus-powered design and its "stay bus-powered" decision above.
+- J6 CUI PJ-102AH (5.5 x 2.1 mm, centre positive), bottom side, right short side, pin 1 at (158.6, 117.135).
+- C31 / L1 / C32 above it (L1 reused: now BLM18KG121TN1D, was the 26R VBUS bead). `+5V` renamed `5V_Filt`.
+- Self-powered strap: R7 DNP, R10 fitted.
+- Board is now 72.6 x 34.27 mm (was 59.89). FID2/FID3 moved to the new corners.
+- The 5 V bus tracks are unchanged (0.5 mm); an F.Cu `5V_Filt` pour along the top edge adds width (narrowest 0.99 mm).
+- U3 pin 5 stays on the 5 V rail (now `5V_Filt`), not on VBUS.
+- Checks: DRC with parity 0 / 0 / 0; ERC 0 errors, the 4 old library warnings. `route_check.py`: nothing new.
+  No hardware test.
+- Not done: no fuse, reverse-polarity or over-voltage protection (a 9 or 12 V adapter would destroy the board and
+  could put that voltage on the ports); inrush stagger capacitors not added; `fab/` and the enclosure not regenerated
+  (`enclosure/case.py` needs the new length, a jack opening and more depth: the jack is about 11 mm tall).
+
 ## PCB design skill
 A copy of the `pcb-design` Claude Code skill is in `.claude/skills/pcb-design/` (loaded automatically in this repo).
 `references/routing-style.md` records the routing style learned from the user's edits;
