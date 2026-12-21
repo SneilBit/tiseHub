@@ -162,6 +162,11 @@ stubs or duplicates. USB pair lengths are as in the 2026-12-03 section. Still li
 0.25 mm not tried), a 45 degree tap on +3V3 at (142.075, 131.5), and 3 track ends on the middle of another track
 (5VPF3, +3V3 x2; connected). Replaces the "Left as is" list above. `fab/` and the enclosure are still not regenerated.
 
+## Trace tidy-up (2026-12-22, branch `case`)
+On /PRTPWR3 (B.Cu) the small 45 degree jog moved from the top to the bottom of the run at x = 135.24, and the B.Cu GND
+pour was refilled. Same end points, width and length. DRC with schematic parity, all track errors: 0 violations,
+0 unconnected, 0 parity. Branch `extSup` (external supply work, DC barrel jack) starts from the commit with this note.
+
 ## PCB design skill
 A copy of the `pcb-design` Claude Code skill is in `.claude/skills/pcb-design/` (loaded automatically in this repo).
 `references/routing-style.md` records the routing style learned from the user's edits;
