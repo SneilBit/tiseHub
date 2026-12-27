@@ -182,6 +182,23 @@ Host VBUS is used for VBUS_DET only. This replaces the bus-powered design and it
   could put that voltage on the ports); inrush stagger capacitors not added; `fab/` and the enclosure not regenerated
   (`enclosure/case.py` needs the new length, a jack opening and more depth: the jack is about 11 mm tall).
 
+## Schematic wiring pass (2026-12-22, branch `extSup`, uncommitted when written)
+Readability only: label-only local links redrawn as wires. Electrical design unchanged.
+- Verified: `kicad-cli` netlist before/after has the same 59 nets, same names, same pin sets. ERC = the 4 existing `lib_symbol_mismatch` warnings on J2-J5, nothing new. Re-check this way after any schematic edit.
+- Wired: per port (x4) the 5VP rail U8.VOUT -> C20 -> L2 -> C27 -> U4.5 -> Jn.1 (rail lifted to y=129.54 + 63.5 per port), ILIM -> R12, OCS -> R11 pull-up, U4 -> Jn data, U8.VIN <- C19; J1 D+/D- to U3 and CC1/CC2 to R1/R2; Y1 <-> C16/C17; U2.VOUT -> C2.
+- Moved parts: C20, C27, R12, J2-J5 (+1.27 y), C2 (-1.27 y); R11 and L2 rotated into the signal path. Refs/values/footprints untouched, PCB unaffected.
+- Ports 3 and 4 have one deliberate wire crossing: U6/U7 output D+/D- order is swapped vs the J4/J5 pin order (as in the netlist).
+- Every net keeps a label, so net names are unchanged. A removed label cuts the name link to the remote end, so keep the label on the near-U1 side (XTALIN/XTALOUT, OCSn, ILIMn).
+- Still on labels (too far, or a wire would cross other labels): U1 to ports (DNx, OCSx, PRTPWRx), U3 to U1 (USB_DM/DP), XTALIN/XTALOUT to U1, RBIAS, CRFILT, PLLFILT, CFG_SEL0/1, SDA_NR1, SUSP_NR0, VBUS_DET, RESET_N (U12 to U1). Power rails stay as power symbols.
+- Edit method: block-level text editing of the .kicad_sch (round-trips byte-identical), then the netlist diff above. The scripts lived in the session scratchpad and were not kept; redo the same way if needed.
+- KiCad must be closed (or File > Revert) before editing the file on disk, or a stale save overwrites it.
+
+## Barrel jack moved to the top layer (2026-12-24, branch `extSup`, uncommitted when written)
+- J6 now F.Cu (was B.Cu), same origin (114.05, 107.3), body still overhangs the left edge. Pads 1 (DC_IN) and 2 (GND) did not move; pad 3 (GND) moved from (111.05, 102.6) to (111.05, 112.0) because a top-side jack is the mirror image. Pads 2 and 3 are both GND, so nothing changed electrically.
+- The B.Cu `5V_Filt` trunk at x = 111.7 ran through the new pad 3: rerouted around it (0.5 mm, via (112.9, 113.1) to (112.9, 110.5)). Removed two GND stitching vias at (112.8, 109.8) and (112.8, 112.3) that were in the new path.
+- Done with pcbnew (KiCad's bundled Python, `Flip(..., FLIP_DIRECTION_TOP_BOTTOM)`), zones refilled. DRC is unchanged from before: 7 violations (3 annular, 3 via diameter on 5VPF3/5VPF4 vias, 1 dangling 5V_Filt track), 1 unconnected (OCS4), 0 parity. None are new.
+- Height: the jack (about 11 mm) is now on the same side as J2-J5. `fab/` and the enclosure still not regenerated; `case.py` needs the jack opening and the new top height.
+
 ## PCB design skill
 A copy of the `pcb-design` Claude Code skill is in `.claude/skills/pcb-design/` (loaded automatically in this repo).
 `references/routing-style.md` records the routing style learned from the user's edits;
