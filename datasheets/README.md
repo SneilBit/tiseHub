@@ -22,7 +22,18 @@
   https://www.microchip.com/en-us/application-notes/an2621
 - EVB-USB2514BC reference design (schematic, user guide):
   https://www.microchip.com/en-us/development-tool/EVB-USB2514BC
-- HRO TYPE-C-31-M-12 USB-C receptacle (J1):
-  https://lcsc.com/product-detail/C165948.html  /  https://jlcpcb.com/partdetail/C165948
 - Xinteng RM-1092 magnetic connector (J2-J5) - ask vendor for drawing + land pattern:
   https://www.xtpogopin.com/magnetic-connector/4-pin-magnetic-connector/magnetic-pin-connector.html
+- Not downloadable (2026-12-28): Samsung CL21A475KAQNNNE (C1), Murata GCM21BR71E105KA56L (C19-C25), GCJ188R71E105KA01D (C3).
+
+## Added 2026-12-28
+| File | Part |
+|---|---|
+| USB4105_GCT_drawing.pdf, USB4105_GCT_spec.pdf | J1 GCT USB4105-GF-A (drawing is marked confidential, so not committed: get it from gct.co/files/drawings/usb4105.pdf) |
+| PJ-102AH_SameSky_datasheet.pdf | J6 DC barrel jack |
+| T520V157M010ATE025_KEMET_part.pdf, T520_KEMET_series.pdf | C27-C30 |
+| CL21A106KAYNNN_Samsung.pdf (sheet is for the -G packing suffix) | C2 |
+| CL10A225KA8NNNC_Samsung.pdf | 2.2 uF 0603 |
+| CL10C270JB8NNNC_Samsung.pdf | C16, C17 |
+| GCM188R71H104KA57_Murata.pdf | 100 nF |
+| RC0603_Yageo_datasheet.pdf | resistors |

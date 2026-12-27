@@ -240,7 +240,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": ""
+      "sch_revision": "B"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -673,6 +673,7 @@
       "netlist": "",
       "plot": "",
       "specctra_dsn": "",
+      "step": "",
       "vrml": ""
     },
     "page_layout_descr_file": ""
@@ -792,13 +793,18 @@
       {
         "filename": "tisehub.kicad_sch",
         "name": "tisehub",
-        "uuid": "00000000-0000-0000-0000-000000000000"
+        "uuid": "8d36e6bb-2304-5eb4-b894-001fda1e1403"
       }
     ],
     "used_designators": "",
     "variants": []
   },
-  "sheets": [],
+  "sheets": [
+    [
+      "8d36e6bb-2304-5eb4-b894-001fda1e1403",
+      "tisehub"
+    ]
+  ],
   "text_variables": {},
   "tuning_profiles": {
     "meta": {

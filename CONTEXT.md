@@ -204,3 +204,39 @@ A copy of the `pcb-design` Claude Code skill is in `.claude/skills/pcb-design/` 
 `references/routing-style.md` records the routing style learned from the user's edits;
 `scripts/route_check.py` finds stubs, duplicates, sharp joins and width steps that DRC does not report.
 The copy was taken on 2026-12-04; the user-level copy in `~/.claude/skills/` does not sync with it automatically.
+
+## USB impedance and length match (2026-12-27, branch `extSup`, uncommitted when written)
+- All USB copper is 0.3 mm, 0.2 mm gap where coupled, over a GND plane: about 90 ohm differential (hand estimate from the stored
+  stack-up, not a field solver or fab figure). Uncoupled, so higher: J1-U3, connector fan-outs, DN1_DP / DN2_DP meanders.
+- DN1_DM / DN2_DM keep the user's F.Cu hops so they do not run between U4 / U5 pads (user: no USB routing under a component).
+  Vias raised 0.5 -> 0.6. Matched by changing D+: two DN1_DP meanders removed, DN2_DP meander enlarged.
+- J1-U3 redrawn (clears the 7 clearance errors); one DM meander downstream of U3 removed, the other made shallower.
+- Pad-to-pad skew, DP - DM, track only: DN1-4 <= 0.08 mm; upstream end to end -0.26 mm (A6/A7) and +0.26 mm (B6/B7).
+  Not counted: via barrels (2 each on DN1_DM, DN2_DM and the A7 path: about 3 mm extra on DM per pair).
+- DRC: 15 violations, 0 unconnected, none on USB nets: 4 via diameter + 4 annular (PRTPWR1, 5VPF3, 5VPF4), 2 dangling
+  (5V_Filt, +3V3), 1 zone priority, 4 library. Also seen: /CC1 has two parallel routes near (108, 129.4).
+- Backup of the board before this change: `tisehub.kicad_pcb.before-usbmatch.bak`.
+
+## Power trace widths (2026-12-27, user asked)
+- User's rule: all power traces 10 mil (0.254 mm), pad entries included; thinner only where a pad is smaller or it will not fit.
+- Done on 5V_Filt, +3V3, VBUS, DC_IN, 5V_HostFilt, 5VP*, 5VPF*: 0.25 at the 0.25 mm pads of U1 and U8-U11 and one +3V3 run by the
+  /PRTPWR2 via (clearance); 0.2 for one short /5VPF2 piece at (137.1, 114.6) (keep-out). VBUS run at x=106.7 moved to 106.67.
+- Zone pours, vias, GND tracks and project net class widths unchanged (new tracks still default to the old widths).
+- IPC-2221 estimate: 0.75 A needs 0.20 mm external 1 oz for 10 C rise. No hardware test.
+- Board before the width change: `tisehub.kicad_pcb.before-10mil.bak`.
+
+## Design review against datasheets (2026-12-28, branch `extSup`; nothing on the board changed)
+Checked OK: hub straps (self-powered 00, ports removable, PRTPWR pull-ups), VBUS_DET divider, RBIAS, crystal caps, reset
+supervisor, ESD pinout, CC resistors, switch limit (about 0.51-0.88 A) and inrush vs FAULT delay, port capacitance,
+J1 footprint vs GCT drawing, J6 footprint vs Same Sky drawing. DRC 11 (same as before), 0 unconnected, 0 parity.
+Open:
+1. `5V_Filt` is 10 mil throughout (the old F.Cu pour is gone): about 80 / 114 / 140 / 164 mohm from L1 to U8-U11.
+   All four ports at 500 mA: port 4 about 4.5 V from a 5.00 V adapter (USB wants 4.75 V); trunk carries 2 A
+   (IPC-2221 about 60 C rise). At 150 mA per port: about 4.84 V, fine. Fix: wide trunk or pour.
+2. Only about 12 uF on `5V_Filt`; hot-plug overshoot and switch-on dip not measured. Suggest a 150 uF polymer there.
+3. `fab/` is stale: it places R7, which must be DNP (R7 and R10 both fitted = bus-powered strap).
+4. `/DC_IN` was missed by the 10 mil change (net name has a slash); still 0.5 mm, which is better left.
+5. ERC: 1 error, `5V_HostFilt` power symbol has no PWR_FLAG (cosmetic), plus 4 J2-J5 library warnings.
+6. Not verifiable: RM-1092 drawing and band pinout; how a band charges with no host; no hardware test.
+7. No reverse-polarity or over-voltage protection (known): 9/12 V adapter destroys the board.
+
