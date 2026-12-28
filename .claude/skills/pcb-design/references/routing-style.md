@@ -32,8 +32,24 @@ Do not move the user's routing beyond the defect.
 - With a USB-C receptacle there are two paths (A6/A7 and B6/B7). A trunk meander shifts both equally; only a
   branch change alters their difference. If the branches cannot be tuned, split the error (+x / -x) and say so.
 - First remove meanders sitting on the **longer** leg, then add to the shorter one.
-- Bumps: on the same layer, near the mismatch, pointing away from the partner, 45 degree sides, at least 2W between
-  adjacent legs, clear of crystals and their traces.
+- Bumps: on the same layer, pointing away from the partner, 45 degree sides, at least 2W between adjacent legs,
+  clear of crystals and their traces.
+- **Where the bump goes (user rule, 2026-12-28):**
+  - Put the tuning at the **connector end** of the pair: on the first straight run after the pad fan-out,
+    starting about 0.2 mm into it. "Near the connector" means where the traces leave the connector, not
+    somewhere in the same area. Slide it away only if a pad or part would be violated, and say so.
+  - If the pair has a via, put the bump on the **top layer (F.Cu) right next to the via**.
+  - Add to the shorter trace only (D+ if D- is longer). Never meander the longer one.
+  - Do this for **every** pair on the board (USB_D and each DNx_D), not only the one being discussed.
+- Bump recipe (45 degree corners, flat length F=0.3, height H, along/perp offsets from the start):
+  `(0,0) (.2,.2) (.2,H-.2) (.4,H) (.4+F,H) (.6+F,H-.2) (.6+F,.2) (.8+F,0)`.
+  Added length = 2H - 0.469 mm (independent of F), so H = (skew + 0.469) / 2. The straight run must be at least
+  0.8+F+margin long. Count a via as zero length.
+- Re-measure pad to pad and re-run DRC afterwards. The pre-existing "items not allowed" stubs at the magnetic
+  connector pads are not caused by bumps.
+- A later GUI save by the user can overwrite scripted edits: tell them to close KiCad without saving and reopen.
+- Scripted edits: use KiCad's bundled Python (pcbnew), collect targets before `Remove()`, refill zones with
+  `ZONE_FILLER`, and back up the board first.
 
 In Git Bash, net names starting with `/` get rewritten as paths: `export MSYS2_ARG_CONV_EXCL='/USB'` (the net prefix)
 and pass the script and board paths in Windows form.
