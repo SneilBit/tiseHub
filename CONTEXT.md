@@ -199,6 +199,14 @@ Readability only: label-only local links redrawn as wires. Electrical design unc
 - Done with pcbnew (KiCad's bundled Python, `Flip(..., FLIP_DIRECTION_TOP_BOTTOM)`), zones refilled. DRC is unchanged from before: 7 violations (3 annular, 3 via diameter on 5VPF3/5VPF4 vias, 1 dangling 5V_Filt track), 1 unconnected (OCS4), 0 parity. None are new.
 - Height: the jack (about 11 mm) is now on the same side as J2-J5. `fab/` and the enclosure still not regenerated; `case.py` needs the jack opening and the new top height.
 
+## Branch `unrouted`: schematic simplified, board unrouted (2026-12-28)
+- Branched from `extSup` (2795be8 plus the DN1 bump move below). All routing removed: 846 track segments, 351 vias. Footprint placements and the 16 zones kept.
+- DN1 D+ length-matching bump had been moved next to U4.3 (125.1-125.9, 119.0-120.3) before the routing was stripped; skew unchanged at 0.08 mm. That routed board is NOT committed anywhere; it exists only in the session scratchpad, so it is lost unless re-done.
+- User then edited the schematic: removed U3 (USB switch/ESD), U4-U7 (per-port protection), L2-L5 and C20, C22, C24, C26, C27, C28, C29, C30 (per-port filter). Nets renamed: `USB_DP/DM` -> `USB_D_P/USB_D_N`, `DNx_DP/DM` -> `DNx_D_P/DNx_D_N`, `5VPFx` -> `5VPx`; the `DNx_DME/DPE` nets are gone (port connectors sit on the same net as the hub pins). U8-U11 still feed J2-J5 pin 1 via `5VPx`.
+- PCB updated from the schematic with pcbnew Python (no GUI "Update PCB from Schematic"): 17 footprints removed (fiducials FID1-3 kept, they are board-only), 26 pad nets changed, zones refilled. Board nets equal the schematic netlist; DRC with parity: 0 parity issues, 98 unconnected (ratsnest, to be routed by the user), 1 violation (overlapping GND zones, pre-existing).
+- Net class patterns in `tisehub.kicad_pro` (`/USB_D*`, `/DN?_D*`, `/5VP*`) still match the new names, so USB90 and the port power class apply without changes.
+- `fab/` and the enclosure are stale. Other notes above that mention U3-U7, L2-L5 or the old net names describe the `extSup` design, not this branch.
+
 ## PCB design skill
 A copy of the `pcb-design` Claude Code skill is in `.claude/skills/pcb-design/` (loaded automatically in this repo).
 `references/routing-style.md` records the routing style learned from the user's edits;
