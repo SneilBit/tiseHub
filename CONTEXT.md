@@ -248,3 +248,20 @@ Open:
 6. Not verifiable: RM-1092 drawing and band pinout; how a band charges with no host; no hardware test.
 7. No reverse-polarity or over-voltage protection (known): 9/12 V adapter destroys the board.
 
+
+## Via size (2026-12-29, branch `unrouted`)
+- User's rule: all vias 8 mil drill / 20 mil pad (0.2032 / 0.508 mm). Net class defaults and minimums in `tisehub.kicad_pro` match.
+  Replaces the 0.6/0.3 figures above.
+- 10 vias added at 0.5/0.3 (8 on +3V3, 2 on /CRFILT) were set to 8/20; two were nudged about 0.005 mm for the 0.15 mm
+  clearance. All 139 vias now match. DRC with parity after zone refill: 0 / 0 / 0. `fab/` still stale.
+
+## Centre pads of U1 and U8-U11 (2026-12-29, branch `unrouted`)
+- User's rule: no ground pour between the centre pad and the pins; ground copper there is only as big as the centre pad,
+  tied down with vias. Done with B.Cu rule areas named "<ref> EP pour keepout" (pour only; tracks and vias allowed).
+- Vias: U1 keeps its 4; two added in each of U8-U11 (via-in-pad: ask the fab for filled/capped).
+- GND pins that had relied on the pour: U8.5 has its own via outside; U1.11 and U9.5 have a 0.2 mm track into the
+  centre pad (no room outward). DRC with parity: 0 / 0 / 0.
+
+## Ground pour under U2 (AP2112K-3.3)
+
+B.Cu rule area "U2 pour keepout" (x 109.05-112.65, y 117.763-120.763, pour only). U2.2 (GND) connects by a 0.254 mm track to an 8/20 mil via under the body, between the pin rows. DRC 0/0/0.
