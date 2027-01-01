@@ -265,3 +265,16 @@ Open:
 ## Ground pour under U2 (AP2112K-3.3)
 
 B.Cu rule area "U2 pour keepout" (x 109.05-112.65, y 117.763-120.763, pour only). U2.2 (GND) connects by a 0.254 mm track to an 8/20 mil via under the body, between the pin rows. DRC 0/0/0.
+
+## Pour keepouts under non-IC parts (2027-01-01, branch `unrouted`)
+- User: no GND pour under components; leave GND pads unconnected, user will via and route them.
+- 54 pour-only rule areas "<ref> pour keepout" on every C, R, L, J, Y (courtyard box, mounting side only; inner planes unchanged).
+- DRC with parity: 0 violations, 38 unconnected (GND, for the user to route), 0 parity.
+- Board before: `tisehub.kicad_pcb.before-partkeepout.bak`.
+
+## Pour keepouts: gaps only (2027-01-01, branch `unrouted`) - replaces the courtyard keepouts above
+- User's rule, corrected: GND pour is fine under a component, just not between its pads; GND pads may connect to the pour.
+- The 54 courtyard areas were replaced by "<ref> gap keepout" areas (pour only, mounting side). IC rules (U1, U2, U8-U11) unchanged.
+- DRC with parity: 0 violations, 3 unconnected (pour around R6.2, Y1.2, C31.2 is isolated; needs hand routing), 0 parity.
+- Board before: `tisehub.kicad_pcb.before-gapkeepout.bak`.
+- Later on 2027-01-01, saved board re-checked before commit: DRC with parity, all track errors: 0 violations, 0 unconnected, 0 parity (the 3 open connections above are closed).
